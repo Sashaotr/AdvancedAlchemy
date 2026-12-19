@@ -1,0 +1,3 @@
+displayName = Advanced Alchemy
+author = МZТ
+version = 0.1

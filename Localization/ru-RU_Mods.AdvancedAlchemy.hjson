@@ -1,0 +1,61 @@
+Items: {
+	FlowerPress: {
+		Tooltip: ""
+		DisplayName: Цветочный пресс
+	}
+
+	DaybloomMass: {
+		Tooltip: ""
+		DisplayName: Масса днецвета
+	}
+
+	WaterleafMass: {
+		Tooltip: ""
+		DisplayName: Масса воднолиста
+	}
+
+	ShiverthornMass: {
+		Tooltip: ""
+		DisplayName: Масса ледошипа
+	}
+
+	MoonglowMass: {
+		Tooltip: ""
+		DisplayName: Масса лунного сияния
+	}
+
+	FireblossomMass: {
+		Tooltip: ""
+		DisplayName: Масса огнецвета
+	}
+
+	DeathweedMass: {
+		Tooltip: ""
+		DisplayName: Масса мертвоцвета
+	}
+
+	BlinkrootMass: {
+		Tooltip: ""
+		DisplayName: Масса мерцающего корня
+	}
+
+	Coal: {
+		DisplayName: Уголь
+		Tooltip: ""
+	}
+
+	SteelBar: {
+		DisplayName: Стальной слиток
+		Tooltip: ""
+	}
+
+	SteelPress: {
+		DisplayName: Стальной пресс
+		Tooltip: ""
+	}
+}
+
+Tiles: {
+	FlowerPressTile.MapEntry: Цветочный пресс
+	SteelPressTile.MapEntry: Стальной пресс
+}

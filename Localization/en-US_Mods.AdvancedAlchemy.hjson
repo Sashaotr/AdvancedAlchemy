@@ -1,0 +1,61 @@
+Items: {
+	FlowerPress: {
+		Tooltip: ""
+		DisplayName: Flower Press
+	}
+
+	DaybloomMass: {
+		Tooltip: ""
+		DisplayName: Daybloom Mass
+	}
+
+	WaterleafMass: {
+		Tooltip: ""
+		DisplayName: Waterleaf Mass
+	}
+
+	ShiverthornMass: {
+		Tooltip: ""
+		DisplayName: Shiverthorn Mass
+	}
+
+	MoonglowMass: {
+		Tooltip: ""
+		DisplayName: Moonglow Mass
+	}
+
+	FireblossomMass: {
+		Tooltip: ""
+		DisplayName: Fireblossom Mass
+	}
+
+	DeathweedMass: {
+		Tooltip: ""
+		DisplayName: Deathweed Mass
+	}
+
+	BlinkrootMass: {
+		Tooltip: ""
+		DisplayName: Blinkroot Mass
+	}
+
+	Coal: {
+		DisplayName: Coal
+		Tooltip: ""
+	}
+
+	SteelBar: {
+		DisplayName: Steel Bar
+		Tooltip: ""
+	}
+
+	SteelPress: {
+		DisplayName: Steel Press
+		Tooltip: ""
+	}
+}
+
+Tiles: {
+	FlowerPressTile.MapEntry: Flower Press
+	SteelPressTile.MapEntry: Steel Press Tile
+}
