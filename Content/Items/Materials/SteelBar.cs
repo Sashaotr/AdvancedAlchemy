@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using AdvancedAlchemy.Content.Systems;
 
 namespace AdvancedAlchemy.Content.Items.Materials
 {
@@ -19,7 +20,7 @@ namespace AdvancedAlchemy.Content.Items.Materials
         {
             CreateRecipe()
                 .AddIngredient(ItemID.IronBar, 2)
-                .AddIngredient<Coal>()
+                .AddRecipeGroup(CoalRecipeGroupSystem.BetterCoalGroup)
                 .AddTile(TileID.Hellforge)
                 .Register();
         }

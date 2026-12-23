@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using AdvancedAlchemy.Content.Items.Materials;
+using AdvancedAlchemy.Content.Items.Materials.Masses;
 
 namespace AdvancedAlchemy.Content.Systems
 {

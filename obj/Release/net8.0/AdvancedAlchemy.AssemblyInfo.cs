@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AdvancedAlchemy")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83e813a0cb02fe1740311525235000d1e80ad0a4")]
 [assembly: System.Reflection.AssemblyProductAttribute("AdvancedAlchemy")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AdvancedAlchemy")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -3,11 +3,9 @@
     "",
     "\\Content",
     "\\Content\\Items",
-    "\\Content\\Items\\Placeable",
-    "\\Content\\Items\\Placeable\\Furniture",
-    "\\Content\\Tiles",
-    "\\Localization"
+    "\\Content\\Systems",
+    "\\Content\\UI"
   ],
-  "SelectedNode": "\\icon.png",
+  "SelectedNode": "\\Content\\Systems\\ExtractorRecipeSystem.cs",
   "PreviewInSolutionExplorer": false
 }

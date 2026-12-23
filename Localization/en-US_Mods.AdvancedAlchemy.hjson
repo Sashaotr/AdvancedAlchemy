@@ -39,8 +39,8 @@ Items: {
 		DisplayName: Blinkroot Mass
 	}
 
-	Coal: {
-		DisplayName: Coal
+	Charcoal: {
+		DisplayName: Charcoal
 		Tooltip: ""
 	}
 
@@ -53,9 +53,30 @@ Items: {
 		DisplayName: Steel Press
 		Tooltip: ""
 	}
+
+	Extractor: {
+		Tooltip: ""
+		DisplayName: Extractor
+	}
+
+	Coke: {
+		DisplayName: Coke
+		Tooltip: ""
+	}
+
+	GreenPulp: {
+		Tooltip: ""
+		DisplayName: Green Pulp
+	}
+
+	DaybloomExtract: {
+		Tooltip: ""
+		DisplayName: Daybloom Extract
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Flower Press
-	SteelPressTile.MapEntry: Steel Press Tile
+	SteelPressTile.MapEntry: Steel Press
+	ExtractorTile.MapEntry: Extractor Tile
 }

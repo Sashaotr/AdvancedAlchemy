@@ -39,8 +39,8 @@ Items: {
 		DisplayName: Масса мерцающего корня
 	}
 
-	Coal: {
-		DisplayName: Уголь
+	Charcoal: {
+		DisplayName: Древесный уголь
 		Tooltip: ""
 	}
 
@@ -53,9 +53,30 @@ Items: {
 		DisplayName: Стальной пресс
 		Tooltip: ""
 	}
+
+	Extractor: {
+		Tooltip: ""
+		DisplayName: Экстрактор
+	}
+
+	Coke: {
+		DisplayName: Коксовый уголь
+		Tooltip: ""
+	}
+
+	GreenPulp: {
+		// Tooltip: ""
+		// DisplayName: Green Pulp
+	}
+
+	DaybloomExtract: {
+		// Tooltip: ""
+		// DisplayName: Daybloom Extract
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Цветочный пресс
 	SteelPressTile.MapEntry: Стальной пресс
+	// ExtractorTile.MapEntry: Extractor Tile
 }
