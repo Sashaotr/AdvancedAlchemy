@@ -73,6 +73,36 @@ Items: {
 		Tooltip: ""
 		DisplayName: Daybloom Extract
 	}
+
+	FireblossomExtract: {
+		Tooltip: ""
+		DisplayName: Fireblossom Extract
+	}
+
+	DeathweedExtract: {
+		Tooltip: ""
+		DisplayName: Deathweed Extract
+	}
+
+	BlinkrootExtract: {
+		Tooltip: ""
+		DisplayName: Blinkroot Extract
+	}
+
+	MoonglowExtract: {
+		DisplayName: Moonglow Extract
+		Tooltip: ""
+	}
+
+	ShiverthornExtract: {
+		DisplayName: Shiverthorn Extract
+		Tooltip: ""
+	}
+
+	WaterleafExtract: {
+		DisplayName: Waterleaf Extract
+		Tooltip: ""
+	}
 }
 
 Tiles: {
