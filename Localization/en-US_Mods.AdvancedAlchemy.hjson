@@ -103,10 +103,16 @@ Items: {
 		DisplayName: Waterleaf Extract
 		Tooltip: ""
 	}
+
+	Anthracite: {
+		Tooltip: ""
+		DisplayName: Anthracite
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Flower Press
 	SteelPressTile.MapEntry: Steel Press
-	ExtractorTile.MapEntry: Extractor Tile
+	ExtractorTile.MapEntry: Extractor
+	AnthraciteOreTile.MapEntry: Anthracite Ore
 }

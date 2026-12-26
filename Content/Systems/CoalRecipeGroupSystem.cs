@@ -19,7 +19,8 @@ namespace AdvancedAlchemy.Content.Systems
         {
             BetterCoalGroup = new RecipeGroup(
                 () => $"{Language.GetTextValue("LegacyMisc.37")} {Lang.GetItemNameValue(ModContent.ItemType<Coke>())}",
-                ModContent.ItemType<Coke>()
+                ModContent.ItemType<Coke>(),
+                ModContent.ItemType<Anthracite>()
             );
             RecipeGroup.RegisterGroup("AdvancedAlchemy:BetterCoal", BetterCoalGroup);
         }

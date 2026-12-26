@@ -6,7 +6,7 @@ Items: {
 
 	DaybloomMass: {
 		Tooltip: ""
-		DisplayName: Масса днецвета
+		DisplayName: Масса цаетка дня
 	}
 
 	WaterleafMass: {
@@ -31,7 +31,7 @@ Items: {
 
 	DeathweedMass: {
 		Tooltip: ""
-		DisplayName: Масса мертвоцвета
+		DisplayName: Масса мёртвой травы
 	}
 
 	BlinkrootMass: {
@@ -65,48 +65,54 @@ Items: {
 	}
 
 	GreenPulp: {
-		// Tooltip: ""
-		// DisplayName: Green Pulp
+		Tooltip: ""
+		DisplayName: Зеленая мякоть
 	}
 
 	DaybloomExtract: {
-		// Tooltip: ""
-		// DisplayName: Daybloom Extract
+		Tooltip: ""
+		DisplayName: Экстракт цветка дня
 	}
 
 	FireblossomExtract: {
-		// Tooltip: ""
-		// DisplayName: Fireblossom Extract
+		Tooltip: ""
+		DisplayName: Экстракт огнецвета
 	}
 
 	DeathweedExtract: {
-		// Tooltip: ""
-		// DisplayName: Deathweed Extract
+		Tooltip: ""
+		DisplayName: Экстракт мёрвтой травы
 	}
 
 	BlinkrootExtract: {
-		// Tooltip: ""
-		// DisplayName: Blinkroot Extract
+		Tooltip: ""
+		DisplayName: Экстракт мерцающего корня
 	}
 
 	MoonglowExtract: {
-		// DisplayName: Moonglow Extract
-		// Tooltip: ""
+		DisplayName: Экстракт лунного сияния
+		Tooltip: ""
 	}
 
 	ShiverthornExtract: {
-		// DisplayName: Shiverthorn Extract
-		// Tooltip: ""
+		DisplayName: Экстракт ледошипа
+		Tooltip: ""
 	}
 
 	WaterleafExtract: {
-		// DisplayName: Waterleaf Extract
-		// Tooltip: ""
+		DisplayName: Экстракт воднолиста
+		Tooltip: ""
+	}
+
+	Anthracite: {
+		Tooltip: ""
+		DisplayName: Антрацит
 	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Цветочный пресс
 	SteelPressTile.MapEntry: Стальной пресс
-	// ExtractorTile.MapEntry: Extractor Tile
+	ExtractorTile.MapEntry: Экстрактор
+	AnthraciteOreTile.MapEntry: Антрацитовая руда
 }

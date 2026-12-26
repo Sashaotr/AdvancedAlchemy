@@ -21,7 +21,6 @@ namespace AdvancedAlchemy.Content.Systems
                 Interface = new UserInterface();
                 UIState = new ExtractorUIState();
                 UIState.Activate();
-                // НЕ вызываем SetState здесь — UI не должен быть активен всегда
             }
         }
 
@@ -71,7 +70,7 @@ namespace AdvancedAlchemy.Content.Systems
         {
             if (Main.dedServ) return;
             UIState.ActiveEntity = entity;
-            Interface.SetState(UIState); // Активируем UI только при открытии
+            Interface.SetState(UIState);
             Main.playerInventory = true;
         }
 

@@ -8,8 +8,8 @@ namespace AdvancedAlchemy.Content.Items.Materials.Coals
     {
         public override void SetDefaults()
         {
-            Item.width = 12;
-            Item.height = 12;
+            Item.width = 32;
+            Item.height = 32;
             Item.maxStack = 9999;
             Item.value = 50;
             Item.rare = ItemRarityID.White;
