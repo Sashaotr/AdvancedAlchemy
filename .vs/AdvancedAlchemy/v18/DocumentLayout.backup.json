@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Tiles\\AnthraciteOreTile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Tiles\\AnthraciteOreTile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\TextureProgressBar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\UI\\TextureProgressBar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\UI\\ExtractorUIState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Anthracite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Items\\Materials\\Coals\\Anthracite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Coke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Items\\Materials\\Coals\\Coke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Charcoal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Items\\Materials\\Coals\\Charcoal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,15 +35,67 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AnthraciteOreTile.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Tiles\\AnthraciteOreTile.cs",
-              "RelativeDocumentMoniker": "Content\\Tiles\\AnthraciteOreTile.cs",
-              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Tiles\\AnthraciteOreTile.cs",
-              "RelativeToolTip": "Content\\Tiles\\AnthraciteOreTile.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Title": "TextureProgressBar.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\TextureProgressBar.cs",
+              "RelativeDocumentMoniker": "Content\\UI\\TextureProgressBar.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\TextureProgressBar.cs",
+              "RelativeToolTip": "Content\\UI\\TextureProgressBar.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAqwB8AAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T02:38:01.402Z",
+              "WhenOpened": "2026-12-26T05:29:45.687Z",
               "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ExtractorUIState.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs",
+              "RelativeDocumentMoniker": "Content\\UI\\ExtractorUIState.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs",
+              "RelativeToolTip": "Content\\UI\\ExtractorUIState.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBUAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T05:29:33.514Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Coke.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Coke.cs",
+              "RelativeDocumentMoniker": "Content\\Items\\Materials\\Coals\\Coke.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Coke.cs",
+              "RelativeToolTip": "Content\\Items\\Materials\\Coals\\Coke.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T05:20:51.991Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Charcoal.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Charcoal.cs",
+              "RelativeDocumentMoniker": "Content\\Items\\Materials\\Coals\\Charcoal.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Charcoal.cs",
+              "RelativeToolTip": "Content\\Items\\Materials\\Coals\\Charcoal.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T05:19:43.526Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Anthracite.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Anthracite.cs",
+              "RelativeDocumentMoniker": "Content\\Items\\Materials\\Coals\\Anthracite.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Items\\Materials\\Coals\\Anthracite.cs",
+              "RelativeToolTip": "Content\\Items\\Materials\\Coals\\Anthracite.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T05:19:36.866Z",
               "OwnerCaption": "%3"
             }
           ]

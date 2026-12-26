@@ -1,4 +1,3 @@
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -6,6 +5,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
+using AdvancedAlchemy.Content.Systems;
 
 namespace AdvancedAlchemy.Content.UI
 {
@@ -15,14 +15,20 @@ namespace AdvancedAlchemy.Content.UI
 
         private readonly int slotIndex;
         private readonly bool isOutputSlot;
+        private readonly bool isFuelSlot;
         private readonly Asset<Texture2D> backgroundTexture;
 
         private const int SlotContext = ItemSlot.Context.BankItem;
 
-        public ExtractorItemSlot(int slotIndex, string backgroundTexturePath, bool isOutputSlot)
+        public ExtractorItemSlot(
+            int slotIndex,
+            string backgroundTexturePath,
+            bool isOutputSlot,
+            bool isFuelSlot = false)
         {
             this.slotIndex = slotIndex;
             this.isOutputSlot = isOutputSlot;
+            this.isFuelSlot = isFuelSlot;
 
             backgroundTexture = ModContent.Request<Texture2D>(
                 backgroundTexturePath,
@@ -50,33 +56,49 @@ namespace AdvancedAlchemy.Content.UI
             try
             {
                 Rectangle dimensions = GetDimensions().ToRectangle();
-                bool isMouseOver = ContainsPoint(Main.MouseScreen);
+                Vector2 position = GetDimensions().Position();
 
-                spriteBatch.Draw(backgroundTexture.Value, dimensions, Color.White);
+                spriteBatch.Draw(
+                    backgroundTexture.Value,
+                    dimensions,
+                    Color.White
+                );
 
-                if (isMouseOver)
+                if (ContainsPoint(Main.MouseScreen))
                 {
                     Main.LocalPlayer.mouseInterface = true;
 
-                    Item slotItem = Entity.slots[slotIndex];
-                    bool canInteract = !isOutputSlot || Main.mouseItem.IsAir;
-
-                    if (isOutputSlot && !Main.mouseItem.IsAir && !slotItem.IsAir)
+                    if (!isOutputSlot || Main.mouseItem.IsAir)
                     {
-                        canInteract = Main.mouseItem.type == slotItem.type &&
-                                      ItemLoader.CanStack(Main.mouseItem, slotItem);
-                    }
+                        if (isFuelSlot)
+                        {
+                            Item originalSlot = Entity.slots[slotIndex].Clone();
+                            Item originalMouseItem = Main.mouseItem.Clone();
 
-                    if (canInteract)
-                    {
-                        ItemSlot.Handle(
-                            ref Entity.slots[slotIndex],
-                            SlotContext
-                        );
+                            ItemSlot.Handle(
+                                ref Entity.slots[slotIndex],
+                                SlotContext
+                            );
+
+                            Item currentSlot = Entity.slots[slotIndex];
+
+                            if (!currentSlot.IsAir &&
+                                !ExtractorFuel.IsFuel(currentSlot.type))
+                            {
+                                Entity.slots[slotIndex] = originalSlot;
+                                Main.mouseItem = originalMouseItem;
+                            }
+                        }
+                        else
+                        {
+                            ItemSlot.Handle(
+                                ref Entity.slots[slotIndex],
+                                SlotContext
+                            );
+                        }
                     }
                 }
 
-                // Keep Terraria item drawing and hide only its default slot background.
                 Color oldInventoryBack = Main.inventoryBack;
                 Main.inventoryBack = Color.Transparent;
 
@@ -86,7 +108,7 @@ namespace AdvancedAlchemy.Content.UI
                         spriteBatch,
                         ref Entity.slots[slotIndex],
                         SlotContext,
-                        GetDimensions().Position()
+                        position
                     );
                 }
                 finally

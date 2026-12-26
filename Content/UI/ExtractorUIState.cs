@@ -1,4 +1,3 @@
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -14,12 +13,24 @@ namespace AdvancedAlchemy.Content.UI
     {
         public ExtractorTileEntity ActiveEntity;
 
+        private const float FuelSlotLeft = 94f;
+        private const float FuelSlotTop = 396f;
+
+        private const float BurnBarLeft = 108f;
+        private const float BurnBarTop = 356f;
+        private const float BurnBarWidth = 24f;
+        private const float BurnBarHeight = 26f;
+
         private UIElement panel;
+
         private ExtractorItemSlot massSlot;
         private ExtractorItemSlot bottleSlot;
         private ExtractorItemSlot extractSlot;
         private ExtractorItemSlot pulpSlot;
+        private ExtractorItemSlot fuelSlot;
+
         private TextureProgressBar progressBar;
+        private TextureProgressBar burnBar;
 
         public override void OnInitialize()
         {
@@ -43,7 +54,8 @@ namespace AdvancedAlchemy.Content.UI
                 "AdvancedAlchemy/Assets/UI/Slots/MassInputSlot",
                 false
             );
-            massSlot.Left.Set(92f, 0f);
+
+            massSlot.Left.Set(97f, 0f);
             massSlot.Top.Set(30f, 0f);
             panel.Append(massSlot);
 
@@ -52,6 +64,7 @@ namespace AdvancedAlchemy.Content.UI
                 "AdvancedAlchemy/Assets/UI/Slots/BottleInputSlot",
                 false
             );
+
             bottleSlot.Left.Set(398f, 0f);
             bottleSlot.Top.Set(290f, 0f);
             panel.Append(bottleSlot);
@@ -60,17 +73,31 @@ namespace AdvancedAlchemy.Content.UI
                 "AdvancedAlchemy/Assets/UI/Progress/ExtractorArrowBackground",
                 "AdvancedAlchemy/Assets/UI/Progress/ExtractorArrowFill"
             );
-            progressBar.Width.Set(128f, 0f);
-            progressBar.Height.Set(32f, 0f);
-            progressBar.Left.Set(220f, 0f);
-            progressBar.Top.Set(120f, 0f);
+
+            progressBar.Width.Set(176f, 0f);
+            progressBar.Height.Set(120f, 0f);
+            progressBar.Left.Set(200f, 0f);
+            progressBar.Top.Set(84f, 0f);
             panel.Append(progressBar);
+
+            burnBar = new TextureProgressBar(
+                "AdvancedAlchemy/Assets/UI/Progress/ExtractorBurnBackground",
+                "AdvancedAlchemy/Assets/UI/Progress/ExtractorBurnFill",
+                true
+            );
+
+            burnBar.Width.Set(BurnBarWidth, 0f);
+            burnBar.Height.Set(BurnBarHeight, 0f);
+            burnBar.Left.Set(BurnBarLeft, 0f);
+            burnBar.Top.Set(BurnBarTop, 0f);
+            panel.Append(burnBar);
 
             extractSlot = new ExtractorItemSlot(
                 2,
                 "AdvancedAlchemy/Assets/UI/Slots/ExtractOutputSlot",
                 true
             );
+
             extractSlot.Left.Set(398f, 0f);
             extractSlot.Top.Set(380f, 0f);
             panel.Append(extractSlot);
@@ -80,9 +107,21 @@ namespace AdvancedAlchemy.Content.UI
                 "AdvancedAlchemy/Assets/UI/Slots/GreenPulpOutputSlot",
                 true
             );
+
             pulpSlot.Left.Set(256f, 0f);
-            pulpSlot.Top.Set(372f, 0f);
+            pulpSlot.Top.Set(373f, 0f);
             panel.Append(pulpSlot);
+
+            fuelSlot = new ExtractorItemSlot(
+                4,
+                "AdvancedAlchemy/Assets/UI/Slots/FuelInputSlot",
+                false,
+                true
+            );
+
+            fuelSlot.Left.Set(FuelSlotLeft, 0f);
+            fuelSlot.Top.Set(FuelSlotTop, 0f);
+            panel.Append(fuelSlot);
         }
 
         public override void Update(GameTime gameTime)
@@ -93,8 +132,13 @@ namespace AdvancedAlchemy.Content.UI
             bottleSlot.Entity = ActiveEntity;
             extractSlot.Entity = ActiveEntity;
             pulpSlot.Entity = ActiveEntity;
+            fuelSlot.Entity = ActiveEntity;
 
-            progressBar.Progress = ActiveEntity == null ? 0f : ActiveEntity.Progress;
+            progressBar.Progress =
+                ActiveEntity == null ? 0f : ActiveEntity.Progress;
+
+            burnBar.Progress =
+                ActiveEntity == null ? 0f : ActiveEntity.BurnProgress;
 
             if (ActiveEntity == null && Main.playerInventory)
                 Main.playerInventory = false;
@@ -111,7 +155,11 @@ namespace AdvancedAlchemy.Content.UI
 
             protected override void DrawSelf(SpriteBatch spriteBatch)
             {
-                spriteBatch.Draw(texture.Value, GetDimensions().ToRectangle(), Color.White);
+                spriteBatch.Draw(
+                    texture.Value,
+                    GetDimensions().ToRectangle(),
+                    Color.White
+                );
             }
         }
     }

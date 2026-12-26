@@ -10,27 +10,56 @@ namespace AdvancedAlchemy.Content.TileEntities
 {
     public class ExtractorTileEntity : ModTileEntity
     {
-        public Item[] slots = new Item[4];
+        public Item[] slots = new Item[5];
 
-        private int timer;
+        private float timer;
         private int activeRecipeIndex = -1;
         private bool completedThisTick;
-        private int completedRecipeTime;
+        private float completedRecipeTime;
 
-        public int CurrentProgressTicks => completedThisTick ? completedRecipeTime : timer;
+        private int fuelBurnTimeRemaining;
+        private int fuelBurnTimeTotal;
+        private float fuelSpeedMultiplier;
 
-        public int RequiredProgressTicks
+        public bool IsBurning => fuelBurnTimeRemaining > 0;
+
+        public float BurnProgress
+        {
+            get
+            {
+                if (!IsBurning || fuelBurnTimeTotal <= 0)
+                    return 0f;
+
+                return MathHelper.Clamp(
+                    fuelBurnTimeRemaining / (float)fuelBurnTimeTotal,
+                    0f,
+                    1f
+                );
+            }
+        }
+
+        public float CurrentProgressTicks =>
+            completedThisTick ? completedRecipeTime : timer;
+
+        public float RequiredProgressTicks
         {
             get
             {
                 if (completedThisTick)
                     return completedRecipeTime;
 
-                if (!TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe))
-                    return 0;
+                if (!TryFindMatchingRecipe(
+                    out int matchingIndex,
+                    out ExtractorRecipe matchingRecipe))
+                {
+                    return 0f;
+                }
 
-                if (matchingIndex != activeRecipeIndex || !matchingRecipe.CanAcceptProducts(slots))
-                    return 0;
+                if (matchingIndex != activeRecipeIndex ||
+                    !matchingRecipe.CanAcceptProducts(slots))
+                {
+                    return 0f;
+                }
 
                 return matchingRecipe.Time;
             }
@@ -40,11 +69,16 @@ namespace AdvancedAlchemy.Content.TileEntities
         {
             get
             {
-                int requiredTicks = RequiredProgressTicks;
-                if (requiredTicks <= 0)
+                float requiredTicks = RequiredProgressTicks;
+
+                if (requiredTicks <= 0f)
                     return 0f;
 
-                return MathHelper.Clamp(CurrentProgressTicks / (float)requiredTicks, 0f, 1f);
+                return MathHelper.Clamp(
+                    CurrentProgressTicks / requiredTicks,
+                    0f,
+                    1f
+                );
             }
         }
 
@@ -55,8 +89,18 @@ namespace AdvancedAlchemy.Content.TileEntities
 
         private void InitializeSlots()
         {
-            if (slots == null || slots.Length != 4)
-                slots = new Item[4];
+            if (slots == null)
+            {
+                slots = new Item[5];
+            }
+            else if (slots.Length != 5)
+            {
+                Item[] oldSlots = slots;
+                slots = new Item[5];
+
+                for (int i = 0; i < oldSlots.Length && i < slots.Length; i++)
+                    slots[i] = oldSlots[i];
+            }
 
             for (int i = 0; i < slots.Length; i++)
             {
@@ -65,12 +109,15 @@ namespace AdvancedAlchemy.Content.TileEntities
             }
         }
 
-        private bool TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe)
+        private bool TryFindMatchingRecipe(
+            out int matchingIndex,
+            out ExtractorRecipe matchingRecipe)
         {
             matchingIndex = -1;
             matchingRecipe = null;
 
             IReadOnlyList<ExtractorRecipe> recipes = ExtractorRecipeSystem.Recipes;
+
             if (recipes == null || recipes.Count == 0)
                 return false;
 
@@ -92,9 +139,13 @@ namespace AdvancedAlchemy.Content.TileEntities
             InitializeSlots();
 
             completedThisTick = false;
-            completedRecipeTime = 0;
+            completedRecipeTime = 0f;
 
-            if (!TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe))
+            UpdateFuelBurning();
+
+            if (!TryFindMatchingRecipe(
+                out int matchingIndex,
+                out ExtractorRecipe matchingRecipe))
             {
                 ResetProgress();
                 return;
@@ -107,10 +158,17 @@ namespace AdvancedAlchemy.Content.TileEntities
             }
 
             if (activeRecipeIndex != matchingIndex)
-                timer = 0;
+                timer = 0f;
 
             activeRecipeIndex = matchingIndex;
-            timer++;
+
+            if (!IsBurning)
+            {
+                TryIgniteFuel();
+                return;
+            }
+
+            timer += fuelSpeedMultiplier;
 
             if (timer < matchingRecipe.Time)
                 return;
@@ -118,35 +176,81 @@ namespace AdvancedAlchemy.Content.TileEntities
             matchingRecipe.ConsumeIngredients(slots);
             matchingRecipe.CreateProducts(slots);
 
-            timer = 0;
+            timer = 0f;
             activeRecipeIndex = matchingIndex;
+
             completedThisTick = true;
             completedRecipeTime = matchingRecipe.Time;
         }
 
+        private void UpdateFuelBurning()
+        {
+            if (!IsBurning)
+                return;
+
+            fuelBurnTimeRemaining--;
+
+            if (fuelBurnTimeRemaining > 0)
+                return;
+
+            fuelBurnTimeRemaining = 0;
+            fuelBurnTimeTotal = 0;
+            fuelSpeedMultiplier = 0f;
+        }
+
+        private bool TryIgniteFuel()
+        {
+            Item fuel = slots[4];
+
+            if (fuel == null || fuel.IsAir)
+                return false;
+
+            if (!ExtractorFuel.TryGetFuelData(
+                fuel.type,
+                out int burnTime,
+                out float speedMultiplier))
+            {
+                return false;
+            }
+
+            fuel.stack--;
+
+            if (fuel.stack <= 0)
+                fuel.TurnToAir();
+
+            fuelBurnTimeRemaining = burnTime;
+            fuelBurnTimeTotal = burnTime;
+            fuelSpeedMultiplier = speedMultiplier;
+
+            return true;
+        }
+
         private void ResetProgress()
         {
-            timer = 0;
+            timer = 0f;
             activeRecipeIndex = -1;
             completedThisTick = false;
-            completedRecipeTime = 0;
+            completedRecipeTime = 0f;
         }
 
         public override void SaveData(TagCompound tag)
         {
             InitializeSlots();
 
-            tag["slot0"] = slots[0];
-            tag["slot1"] = slots[1];
-            tag["slot2"] = slots[2];
-            tag["slot3"] = slots[3];
-            tag["timer"] = timer;
+            for (int i = 0; i < slots.Length; i++)
+                tag[$"slot{i}"] = slots[i];
+
+            tag["recipeProgress"] = timer;
             tag["activeRecipeIndex"] = activeRecipeIndex;
+
+            tag["fuelBurnTimeRemaining"] = fuelBurnTimeRemaining;
+            tag["fuelBurnTimeTotal"] = fuelBurnTimeTotal;
+            tag["fuelSpeedMultiplier"] = fuelSpeedMultiplier;
         }
 
         public override void LoadData(TagCompound tag)
         {
-            slots = new Item[4];
+            slots = new Item[5];
 
             for (int i = 0; i < slots.Length; i++)
                 slots[i] = new Item();
@@ -168,13 +272,27 @@ namespace AdvancedAlchemy.Content.TileEntities
                     slots[2] = tag.Get<Item>("extractSlot") ?? new Item();
             }
 
-            timer = tag.GetInt("timer");
+            timer = tag.ContainsKey("recipeProgress")
+                ? tag.GetFloat("recipeProgress")
+                : tag.GetInt("timer");
+
             activeRecipeIndex = tag.ContainsKey("activeRecipeIndex")
                 ? tag.GetInt("activeRecipeIndex")
                 : -1;
 
+            fuelBurnTimeRemaining = tag.GetInt("fuelBurnTimeRemaining");
+            fuelBurnTimeTotal = tag.GetInt("fuelBurnTimeTotal");
+            fuelSpeedMultiplier = tag.GetFloat("fuelSpeedMultiplier");
+
+            if (fuelBurnTimeRemaining <= 0 || fuelBurnTimeTotal <= 0)
+            {
+                fuelBurnTimeRemaining = 0;
+                fuelBurnTimeTotal = 0;
+                fuelSpeedMultiplier = 0f;
+            }
+
             completedThisTick = false;
-            completedRecipeTime = 0;
+            completedRecipeTime = 0f;
 
             InitializeSlots();
         }
@@ -188,19 +306,28 @@ namespace AdvancedAlchemy.Content.TileEntities
 
             writer.Write(timer);
             writer.Write(activeRecipeIndex);
+
+            writer.Write(fuelBurnTimeRemaining);
+            writer.Write(fuelBurnTimeTotal);
+            writer.Write(fuelSpeedMultiplier);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
-            slots = new Item[4];
+            slots = new Item[5];
 
             for (int i = 0; i < slots.Length; i++)
                 slots[i] = ItemIO.Receive(reader, readStack: true);
 
-            timer = reader.ReadInt32();
+            timer = reader.ReadSingle();
             activeRecipeIndex = reader.ReadInt32();
+
+            fuelBurnTimeRemaining = reader.ReadInt32();
+            fuelBurnTimeTotal = reader.ReadInt32();
+            fuelSpeedMultiplier = reader.ReadSingle();
+
             completedThisTick = false;
-            completedRecipeTime = 0;
+            completedRecipeTime = 0f;
 
             InitializeSlots();
         }

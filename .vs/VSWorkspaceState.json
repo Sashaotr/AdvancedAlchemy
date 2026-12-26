@@ -1,8 +1,10 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Content"
+    "\\Content",
+    "\\Content\\TileEntities",
+    "\\Content\\UI"
   ],
-  "SelectedNode": "\\Content\\UI",
+  "SelectedNode": "\\Content\\UI\\ExtractorUIState.cs",
   "PreviewInSolutionExplorer": false
 }
