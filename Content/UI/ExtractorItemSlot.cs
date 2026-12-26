@@ -1,6 +1,9 @@
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.ModLoader;
 using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
 
@@ -11,12 +14,20 @@ namespace AdvancedAlchemy.Content.UI
         public ExtractorTileEntity Entity;
 
         private readonly int slotIndex;
+        private readonly bool isOutputSlot;
+        private readonly Asset<Texture2D> backgroundTexture;
 
         private const int SlotContext = ItemSlot.Context.BankItem;
 
-        public ExtractorItemSlot(int slotIndex)
+        public ExtractorItemSlot(int slotIndex, string backgroundTexturePath, bool isOutputSlot)
         {
             this.slotIndex = slotIndex;
+            this.isOutputSlot = isOutputSlot;
+
+            backgroundTexture = ModContent.Request<Texture2D>(
+                backgroundTexturePath,
+                AssetRequestMode.ImmediateLoad
+            );
 
             Width.Set(52f, 0f);
             Height.Set(52f, 0f);
@@ -38,24 +49,50 @@ namespace AdvancedAlchemy.Content.UI
 
             try
             {
-                Vector2 position = GetDimensions().Position();
+                Rectangle dimensions = GetDimensions().ToRectangle();
+                bool isMouseOver = ContainsPoint(Main.MouseScreen);
 
-                if (ContainsPoint(Main.MouseScreen))
+                spriteBatch.Draw(backgroundTexture.Value, dimensions, Color.White);
+
+                if (isMouseOver)
                 {
                     Main.LocalPlayer.mouseInterface = true;
 
-                    ItemSlot.Handle(
-                        ref Entity.slots[slotIndex],
-                        SlotContext
-                    );
+                    Item slotItem = Entity.slots[slotIndex];
+                    bool canInteract = !isOutputSlot || Main.mouseItem.IsAir;
+
+                    if (isOutputSlot && !Main.mouseItem.IsAir && !slotItem.IsAir)
+                    {
+                        canInteract = Main.mouseItem.type == slotItem.type &&
+                                      ItemLoader.CanStack(Main.mouseItem, slotItem);
+                    }
+
+                    if (canInteract)
+                    {
+                        ItemSlot.Handle(
+                            ref Entity.slots[slotIndex],
+                            SlotContext
+                        );
+                    }
                 }
 
-                ItemSlot.Draw(
-                    spriteBatch,
-                    ref Entity.slots[slotIndex],
-                    SlotContext,
-                    position
-                );
+                // Keep Terraria item drawing and hide only its default slot background.
+                Color oldInventoryBack = Main.inventoryBack;
+                Main.inventoryBack = Color.Transparent;
+
+                try
+                {
+                    ItemSlot.Draw(
+                        spriteBatch,
+                        ref Entity.slots[slotIndex],
+                        SlotContext,
+                        GetDimensions().Position()
+                    );
+                }
+                finally
+                {
+                    Main.inventoryBack = oldInventoryBack;
+                }
             }
             finally
             {

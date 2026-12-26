@@ -3,11 +3,9 @@
     "",
     "\\Content",
     "\\Content\\Items",
-    "\\Content\\Items\\Materials",
-    "\\Content\\Items\\Materials\\Masses",
     "\\Content\\Systems",
     "\\Content\\UI"
   ],
-  "SelectedNode": "\\Content\\Items\\Materials\\Masses\\BlinkrootMass.cs",
+  "SelectedNode": "\\Content\\UI\\ExtractorUIState.cs",
   "PreviewInSolutionExplorer": false
 }

@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorRecipeSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Systems\\ExtractorRecipeSystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\UI\\ExtractorUIState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorUISystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\Systems\\ExtractorUISystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorItemSlot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Content\\UI\\ExtractorItemSlot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,20 +22,46 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ExtractorRecipeSystem.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorRecipeSystem.cs",
-              "RelativeDocumentMoniker": "Content\\Systems\\ExtractorRecipeSystem.cs",
-              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorRecipeSystem.cs",
-              "RelativeToolTip": "Content\\Systems\\ExtractorRecipeSystem.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAAFUAAAASAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "ExtractorUISystem.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorUISystem.cs",
+              "RelativeDocumentMoniker": "Content\\Systems\\ExtractorUISystem.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\Systems\\ExtractorUISystem.cs",
+              "RelativeToolTip": "Content\\Systems\\ExtractorUISystem.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-24T01:12:14.484Z",
+              "WhenOpened": "2026-12-25T23:40:06.901Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ExtractorUIState.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs",
+              "RelativeDocumentMoniker": "Content\\UI\\ExtractorUIState.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorUIState.cs",
+              "RelativeToolTip": "Content\\UI\\ExtractorUIState.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAASwFQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T23:39:47.444Z",
               "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExtractorItemSlot.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorItemSlot.cs",
+              "RelativeDocumentMoniker": "Content\\UI\\ExtractorItemSlot.cs",
+              "ToolTip": "C:\\Users\\user\\Documents\\My Games\\Terraria\\tModLoader\\ModSources\\AdvancedAlchemy\\Content\\UI\\ExtractorItemSlot.cs",
+              "RelativeToolTip": "Content\\UI\\ExtractorItemSlot.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-25T23:39:46.252Z",
               "OwnerCaption": "%3"
             }
           ]

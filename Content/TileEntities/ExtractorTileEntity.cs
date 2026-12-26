@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -13,6 +14,39 @@ namespace AdvancedAlchemy.Content.TileEntities
 
         private int timer;
         private int activeRecipeIndex = -1;
+        private bool completedThisTick;
+        private int completedRecipeTime;
+
+        public int CurrentProgressTicks => completedThisTick ? completedRecipeTime : timer;
+
+        public int RequiredProgressTicks
+        {
+            get
+            {
+                if (completedThisTick)
+                    return completedRecipeTime;
+
+                if (!TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe))
+                    return 0;
+
+                if (matchingIndex != activeRecipeIndex || !matchingRecipe.CanAcceptProducts(slots))
+                    return 0;
+
+                return matchingRecipe.Time;
+            }
+        }
+
+        public float Progress
+        {
+            get
+            {
+                int requiredTicks = RequiredProgressTicks;
+                if (requiredTicks <= 0)
+                    return 0f;
+
+                return MathHelper.Clamp(CurrentProgressTicks / (float)requiredTicks, 0f, 1f);
+            }
+        }
 
         public ExtractorTileEntity()
         {
@@ -31,32 +65,42 @@ namespace AdvancedAlchemy.Content.TileEntities
             }
         }
 
+        private bool TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe)
+        {
+            matchingIndex = -1;
+            matchingRecipe = null;
+
+            IReadOnlyList<ExtractorRecipe> recipes = ExtractorRecipeSystem.Recipes;
+            if (recipes == null || recipes.Count == 0)
+                return false;
+
+            for (int i = 0; i < recipes.Count; i++)
+            {
+                if (!recipes[i].MatchesInputs(slots))
+                    continue;
+
+                matchingIndex = i;
+                matchingRecipe = recipes[i];
+                return true;
+            }
+
+            return false;
+        }
+
         public override void Update()
         {
             InitializeSlots();
 
-            IReadOnlyList<ExtractorRecipe> recipes = ExtractorRecipeSystem.Recipes;
+            completedThisTick = false;
+            completedRecipeTime = 0;
 
-            if (recipes == null || recipes.Count == 0)
+            if (!TryFindMatchingRecipe(out int matchingIndex, out ExtractorRecipe matchingRecipe))
             {
                 ResetProgress();
                 return;
             }
 
-            int matchingIndex = -1;
-            ExtractorRecipe matchingRecipe = null;
-
-            for (int i = 0; i < recipes.Count; i++)
-            {
-                if (recipes[i].MatchesInputs(slots))
-                {
-                    matchingIndex = i;
-                    matchingRecipe = recipes[i];
-                    break;
-                }
-            }
-
-            if (matchingRecipe == null || !matchingRecipe.CanAcceptProducts(slots))
+            if (!matchingRecipe.CanAcceptProducts(slots))
             {
                 ResetProgress();
                 return;
@@ -76,12 +120,16 @@ namespace AdvancedAlchemy.Content.TileEntities
 
             timer = 0;
             activeRecipeIndex = matchingIndex;
+            completedThisTick = true;
+            completedRecipeTime = matchingRecipe.Time;
         }
 
         private void ResetProgress()
         {
             timer = 0;
             activeRecipeIndex = -1;
+            completedThisTick = false;
+            completedRecipeTime = 0;
         }
 
         public override void SaveData(TagCompound tag)
@@ -125,6 +173,9 @@ namespace AdvancedAlchemy.Content.TileEntities
                 ? tag.GetInt("activeRecipeIndex")
                 : -1;
 
+            completedThisTick = false;
+            completedRecipeTime = 0;
+
             InitializeSlots();
         }
 
@@ -148,6 +199,8 @@ namespace AdvancedAlchemy.Content.TileEntities
 
             timer = reader.ReadInt32();
             activeRecipeIndex = reader.ReadInt32();
+            completedThisTick = false;
+            completedRecipeTime = 0;
 
             InitializeSlots();
         }
