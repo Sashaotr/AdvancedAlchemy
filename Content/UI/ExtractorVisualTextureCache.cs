@@ -142,9 +142,9 @@ namespace AdvancedAlchemy.Content.UI
             Color[] resultPixels = new Color[sourcePixels.Length];
 
             Color darkColor = new Color(
-                (byte)(baseColor.R * 0.8f),
-                (byte)(baseColor.G * 0.8f),
-                (byte)(baseColor.B * 0.8f),
+                (byte)System.Math.Max(0, baseColor.R - 20),
+                (byte)System.Math.Max(0, baseColor.G - 20),
+                (byte)System.Math.Max(0, baseColor.B - 20),
                 baseColor.A
             );
 
@@ -162,7 +162,7 @@ namespace AdvancedAlchemy.Content.UI
                     pixel.G > pixel.R * 1.15f &&
                     pixel.G > pixel.B * 1.15f;
 
-                Color result = isGreen ? darkColor : baseColor;
+                Color result = isGreen ? baseColor : darkColor;
 
                 float alpha = pixel.A / 255f;
 
