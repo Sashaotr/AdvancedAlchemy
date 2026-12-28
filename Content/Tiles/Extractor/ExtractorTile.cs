@@ -10,7 +10,7 @@ using Terraria.ObjectData;
 using AdvancedAlchemy.Content.TileEntities;
 using AdvancedAlchemy.Content.Systems;
 
-namespace AdvancedAlchemy.Content.Tiles.Extarctor
+namespace AdvancedAlchemy.Content.Tiles.Extractor
 {
     public class ExtractorTile : ModTile
     {

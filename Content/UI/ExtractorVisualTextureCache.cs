@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,6 +11,7 @@ namespace AdvancedAlchemy.Content.UI
     public static class ExtractorVisualTextureCache
     {
         private static readonly Dictionary<(uint Primary, uint Secondary), Texture2D> WorkingTextures = new();
+        private static readonly List<Texture2D> PendingDisposal = new();
 
         private const string WorkingOverlayPath =
             "AdvancedAlchemy/Assets/UI/Extractor/ExtractorWorkingOverlay";
@@ -17,14 +19,23 @@ namespace AdvancedAlchemy.Content.UI
         private const string GlassOverlayPath =
             "AdvancedAlchemy/Assets/UI/Extractor/ExtractorGlassOverlay";
 
-        public static Texture2D GlassOverlay =>
-            ModContent.Request<Texture2D>(
-                GlassOverlayPath,
-                AssetRequestMode.ImmediateLoad
-            ).Value;
+        public static Texture2D GlassOverlay
+        {
+            get
+            {
+                DisposePendingTextures();
+
+                return ModContent.Request<Texture2D>(
+                    GlassOverlayPath,
+                    AssetRequestMode.ImmediateLoad
+                ).Value;
+            }
+        }
 
         public static Texture2D GetWorkingTexture(Color primary, Color secondary)
         {
+            DisposePendingTextures();
+
             var key = (primary.PackedValue, secondary.PackedValue);
 
             if (WorkingTextures.TryGetValue(key, out Texture2D cached))
@@ -75,9 +86,20 @@ namespace AdvancedAlchemy.Content.UI
         public static void Unload()
         {
             foreach (Texture2D texture in WorkingTextures.Values)
-                texture?.Dispose();
+            {
+                if (texture != null)
+                    PendingDisposal.Add(texture);
+            }
 
             WorkingTextures.Clear();
+        }
+
+        private static void DisposePendingTextures()
+        {
+            foreach (Texture2D texture in PendingDisposal)
+                texture?.Dispose();
+
+            PendingDisposal.Clear();
         }
     }
 }

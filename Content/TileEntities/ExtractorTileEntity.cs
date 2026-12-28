@@ -377,7 +377,7 @@ namespace AdvancedAlchemy.Content.TileEntities
             Tile tile = Main.tile[x, y];
 
             return tile.HasTile &&
-                   tile.TileType == ModContent.TileType<Tiles.Extarctor.ExtractorTile>();
+                   tile.TileType == ModContent.TileType<Tiles.Extractor.ExtractorTile>();
         }
     }
 }
