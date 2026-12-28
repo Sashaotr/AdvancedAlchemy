@@ -27,6 +27,9 @@ namespace AdvancedAlchemy.Content.TileEntities
 
         public int ActiveRecipeIndex => activeRecipeIndex;
 
+        public float FuelSpeedMultiplier =>
+            IsBurning ? fuelSpeedMultiplier : 1f;
+
         public bool IsWorking
         {
             get
@@ -219,7 +222,8 @@ namespace AdvancedAlchemy.Content.TileEntities
             VisualState.Update(
                 1f / 60f,
                 IsWorking,
-                activeRecipeIndex
+                activeRecipeIndex,
+                FuelSpeedMultiplier
             );
         }
 

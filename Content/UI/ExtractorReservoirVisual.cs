@@ -1,8 +1,11 @@
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using Terraria;
+using Terraria.ModLoader;
 using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
+using AdvancedAlchemy.Content.Systems;
 
 namespace AdvancedAlchemy.Content.UI
 {
@@ -13,6 +16,9 @@ namespace AdvancedAlchemy.Content.UI
 
         private const int ReservoirLeft = 68;
         private const int ReservoirTop = 112;
+
+        private const string BubbleTexturePath =
+            "AdvancedAlchemy/Assets/UI/Extractor/bubble";
 
         public ExtractorTileEntity Entity;
 
@@ -71,6 +77,35 @@ namespace AdvancedAlchemy.Content.UI
                 source,
                 Color.White
             );
+
+            DrawBubbles(spriteBatch, panelPosition);
+        }
+
+        private void DrawBubbles(
+            SpriteBatch spriteBatch,
+            Vector2 panelPosition)
+        {
+            Texture2D bubbleTexture = ModContent.Request<Texture2D>(
+                BubbleTexturePath,
+                AssetRequestMode.ImmediateLoad
+            ).Value;
+
+            foreach (ExtractorBubble bubble in Entity.VisualState.Bubbles)
+            {
+                Vector2 position = new Vector2(
+                    panelPosition.X + ReservoirLeft + bubble.Position.X,
+                    panelPosition.Y + ReservoirTop + bubble.Position.Y
+                );
+
+                position.X -= bubbleTexture.Width / 2f;
+                position.Y -= bubbleTexture.Height / 2f;
+
+                spriteBatch.Draw(
+                    bubbleTexture,
+                    position,
+                    Color.White * bubble.Alpha
+                );
+            }
         }
     }
 }
