@@ -17,7 +17,8 @@ namespace AdvancedAlchemy.Content.UI
         private const int ReservoirLeft = 68;
         private const int ReservoirTop = 112;
 
-        private const float DropEndY = 420f;
+        private const float PrimaryDropEndY = 300f;
+        private const float SecondaryDropEndY = 420f;
 
         private const string BubbleTexturePath =
             "AdvancedAlchemy/Assets/UI/Extractor/bubble";
@@ -163,6 +164,10 @@ namespace AdvancedAlchemy.Content.UI
                         drop.IsSecondary
                     );
 
+                float endY = drop.IsSecondary
+                    ? SecondaryDropEndY
+                    : PrimaryDropEndY;
+
                 int formedHeight = (int)System.Math.Ceiling(
                     dropTexture.Height * drop.FormationProgress
                 );
@@ -180,7 +185,7 @@ namespace AdvancedAlchemy.Content.UI
 
                 int sourceBottom = System.Math.Clamp(
                     (int)System.Math.Floor(
-                        DropEndY - drop.Position.Y
+                        endY - drop.Position.Y
                     ),
                     0,
                     dropTexture.Height

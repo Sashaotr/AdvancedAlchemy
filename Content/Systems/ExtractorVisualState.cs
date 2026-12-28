@@ -29,10 +29,12 @@ namespace AdvancedAlchemy.Content.Systems
         private const float PrimaryDropSpawnX = 424f;
         private const float PrimaryDropSpawnY = 234f;
 
-        private const float SecondaryDropSpawnX = 294f;
-        private const float SecondaryDropSpawnY = 326f;
+        private const float SecondaryDropSpawnX = 283f;
+        private const float SecondaryDropSpawnY = 355f;
 
-        private const float DropEndY = 300f;
+        private const float PrimaryDropEndY = 300f;
+        private const float SecondaryDropEndY = 420f;
+
         private const float DropSpeed = 100f;
         private const float DropIntervalVariation = 0.05f;
         private const float DropMinInterval = 0.5f;
@@ -245,7 +247,11 @@ namespace AdvancedAlchemy.Content.Systems
 
                 drop.Update(deltaSeconds);
 
-                if (drop.Position.Y >= DropEndY)
+                float endY = drop.IsSecondary
+                    ? SecondaryDropEndY
+                    : PrimaryDropEndY;
+
+                if (drop.Position.Y >= endY)
                     drops.RemoveAt(i);
             }
 
