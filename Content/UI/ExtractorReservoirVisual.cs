@@ -1,3 +1,4 @@
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -92,17 +93,59 @@ namespace AdvancedAlchemy.Content.UI
 
             foreach (ExtractorBubble bubble in Entity.VisualState.Bubbles)
             {
-                Vector2 position = new Vector2(
-                    panelPosition.X + ReservoirLeft + bubble.Position.X,
-                    panelPosition.Y + ReservoirTop + bubble.Position.Y
+                float bubbleTop =
+                    bubble.Position.Y - bubbleTexture.Height / 2f;
+
+                float bubbleBottom =
+                    bubbleTop + bubbleTexture.Height;
+
+                if (bubbleBottom <= 0f)
+                    continue;
+
+                int sourceTop = 0;
+
+                if (bubbleTop < 0f)
+                {
+                    sourceTop = (int)System.Math.Ceiling(-bubbleTop);
+                }
+
+                sourceTop = System.Math.Clamp(
+                    sourceTop,
+                    0,
+                    bubbleTexture.Height
                 );
 
-                position.X -= bubbleTexture.Width / 2f;
-                position.Y -= bubbleTexture.Height / 2f;
+                int visibleHeight = bubbleTexture.Height - sourceTop;
+
+                if (visibleHeight <= 0)
+                    continue;
+
+                Rectangle source = new Rectangle(
+                    0,
+                    sourceTop,
+                    bubbleTexture.Width,
+                    visibleHeight
+                );
+
+                Vector2 position = new Vector2(
+                    panelPosition.X + ReservoirLeft +
+                    bubble.Position.X - bubbleTexture.Width / 2f,
+
+                    panelPosition.Y + ReservoirTop +
+                    bubbleTop + sourceTop
+                );
+
+                Rectangle destination = new Rectangle(
+                    (int)position.X,
+                    (int)position.Y,
+                    bubbleTexture.Width,
+                    visibleHeight
+                );
 
                 spriteBatch.Draw(
                     bubbleTexture,
-                    position,
+                    destination,
+                    source,
                     Color.White * bubble.Alpha
                 );
             }

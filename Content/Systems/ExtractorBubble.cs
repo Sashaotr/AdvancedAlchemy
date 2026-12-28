@@ -1,3 +1,4 @@
+
 using Microsoft.Xna.Framework;
 
 namespace AdvancedAlchemy.Content.Systems
@@ -7,19 +8,24 @@ namespace AdvancedAlchemy.Content.Systems
         public Vector2 Position { get; private set; }
         public float Speed { get; }
         public float Age { get; private set; }
+        public float MaxOpacity { get; }
 
         public float Alpha
         {
             get
             {
-                return MathHelper.Clamp(Age / 0.2f, 0f, 1f) * 0.5f;
+                return MathHelper.Clamp(Age / 0.2f, 0f, 1f) * MaxOpacity;
             }
         }
 
-        public ExtractorBubble(Vector2 position, float speed)
+        public ExtractorBubble(
+            Vector2 position,
+            float speed,
+            float maxOpacity)
         {
             Position = position;
             Speed = speed;
+            MaxOpacity = maxOpacity;
         }
 
         public void Update(float deltaSeconds)

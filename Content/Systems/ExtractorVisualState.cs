@@ -1,7 +1,7 @@
+
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
-using AdvancedAlchemy.Content.Systems;
 
 namespace AdvancedAlchemy.Content.Systems
 {
@@ -12,8 +12,18 @@ namespace AdvancedAlchemy.Content.Systems
         private const float BubbleMinInterval = 0.6f;
         private const float BubbleMaxInterval = 0.9f;
         private const int BaseBubbleLimit = 10;
+
         private const float BubbleMinSpeed = 10f;
-        private const float BubbleMaxSpeed = 50f;
+        private const float BubbleMaxSpeed = 75f;
+
+        private const float BubbleMinOpacity = 0.25f;
+        private const float BubbleMaxOpacity = 0.8f;
+
+        private const float BubbleHeightDistribution = 2.5f;
+        private const float BubbleTopMargin = 4f;
+        private const float BubbleBottomMargin = 4f;
+        private const float BubbleHalfSize = 4f;
+
         private const int ReservoirWidth = 104;
         private const int ReservoirHeight = 204;
 
@@ -108,8 +118,15 @@ namespace AdvancedAlchemy.Content.Systems
 
                 bubble.Update(deltaSeconds);
 
+                bool reachedLiquidSurface =
+                    bubble.Position.Y <= liquidSurface;
+
+                bool leftReservoir =
+                    bubble.Position.Y + BubbleHalfSize <= 0f;
+
                 if (LiquidLevel <= 0f ||
-                    bubble.Position.Y <= liquidSurface)
+                    reachedLiquidSurface ||
+                    leftReservoir)
                 {
                     bubbles.RemoveAt(i);
                 }
@@ -126,7 +143,7 @@ namespace AdvancedAlchemy.Content.Systems
                 fuelSpeedMultiplier
             );
 
-            int bubbleLimit = (int)MathHelper.Ceiling(
+            int bubbleLimit = (int)System.Math.Ceiling(
                 BaseBubbleLimit * fuelSpeedMultiplier
             );
 
@@ -153,22 +170,44 @@ namespace AdvancedAlchemy.Content.Systems
 
         private void SpawnBubble()
         {
-            float x = Main.rand.NextFloat(4f, ReservoirWidth - 4f);
-
-            float y = Main.rand.NextFloat(
-                ReservoirHeight / 3f,
-                ReservoirHeight - 4f
+            float x = Main.rand.NextFloat(
+                BubbleTopMargin,
+                ReservoirWidth - BubbleBottomMargin
             );
 
-            float speed = Main.rand.NextFloat(
+            float randomValue = Main.rand.NextFloat();
+
+            float normalizedHeight = (
+                (float)System.Math.Sqrt(
+                    1f + 5.25f * randomValue
+                ) - 1f
+            ) / 1.5f;
+
+            float minY = ReservoirHeight / 3f;
+            float maxY = ReservoirHeight - BubbleBottomMargin;
+
+            float y = MathHelper.Lerp(
+                minY,
+                maxY,
+                normalizedHeight
+            );
+
+            float speed = MathHelper.Lerp(
                 BubbleMinSpeed,
-                BubbleMaxSpeed
+                BubbleMaxSpeed,
+                normalizedHeight
+            );
+
+            float opacity = Main.rand.NextFloat(
+                BubbleMinOpacity,
+                BubbleMaxOpacity
             );
 
             bubbles.Add(
                 new ExtractorBubble(
                     new Vector2(x, y),
-                    speed
+                    speed,
+                    opacity
                 )
             );
         }
