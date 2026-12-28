@@ -9,8 +9,8 @@ namespace AdvancedAlchemy.Content.Systems
     {
         public const float TransitionDuration = 1f;
 
-        private const float BubbleMinInterval = 0.6f;
-        private const float BubbleMaxInterval = 0.9f;
+        private const float BubbleMinInterval = 0.3f;
+        private const float BubbleMaxInterval = 0.45f;
         private const int BaseBubbleLimit = 10;
 
         private const float BubbleMinSpeed = 10f;
