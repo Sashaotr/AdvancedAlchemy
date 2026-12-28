@@ -11,6 +11,7 @@ namespace AdvancedAlchemy.Content.UI
     public static class ExtractorVisualTextureCache
     {
         private static readonly Dictionary<(uint Primary, uint Secondary), Texture2D> WorkingTextures = new();
+        private static readonly Dictionary<(uint Color, bool Secondary), Texture2D> DropTextures = new();
         private static readonly List<Texture2D> PendingDisposal = new();
 
         private const string WorkingOverlayPath =
@@ -18,6 +19,12 @@ namespace AdvancedAlchemy.Content.UI
 
         private const string GlassOverlayPath =
             "AdvancedAlchemy/Assets/UI/Extractor/ExtractorGlassOverlay";
+
+        private const string DropPath =
+            "AdvancedAlchemy/Assets/UI/Extractor/drop";
+
+        private const string Drop2Path =
+            "AdvancedAlchemy/Assets/UI/Extractor/drop2";
 
         public static Texture2D GetWorkingTexture(Color primary, Color secondary)
         {
@@ -108,6 +115,69 @@ namespace AdvancedAlchemy.Content.UI
             return texture;
         }
 
+        public static Texture2D GetDropTexture(
+            Color baseColor,
+            bool isSecondary)
+        {
+            DisposePendingTextures();
+
+            var key = (baseColor.PackedValue, isSecondary);
+
+            if (DropTextures.TryGetValue(key, out Texture2D cached))
+                return cached;
+
+            string path = isSecondary ? Drop2Path : DropPath;
+
+            Texture2D source = ModContent.Request<Texture2D>(
+                path,
+                AssetRequestMode.ImmediateLoad
+            ).Value;
+
+            Color[] sourcePixels = new Color[
+                source.Width * source.Height
+            ];
+
+            source.GetData(sourcePixels);
+
+            Color[] resultPixels = new Color[sourcePixels.Length];
+
+            Color darkColor = new Color(
+                (byte)(baseColor.R * 0.8f),
+                (byte)(baseColor.G * 0.8f),
+                (byte)(baseColor.B * 0.8f),
+                baseColor.A
+            );
+
+            for (int i = 0; i < sourcePixels.Length; i++)
+            {
+                Color pixel = sourcePixels[i];
+
+                bool isGreen =
+                    pixel.G > pixel.R * 1.15f &&
+                    pixel.G > pixel.B * 1.15f;
+
+                Color result = isGreen ? darkColor : baseColor;
+
+                resultPixels[i] = new Color(
+                    result.R,
+                    result.G,
+                    result.B,
+                    pixel.A
+                );
+            }
+
+            Texture2D texture = new Texture2D(
+                Main.graphics.GraphicsDevice,
+                source.Width,
+                source.Height
+            );
+
+            texture.SetData(resultPixels);
+            DropTextures.Add(key, texture);
+
+            return texture;
+        }
+
         public static void Unload()
         {
             foreach (Texture2D texture in WorkingTextures.Values)
@@ -116,7 +186,14 @@ namespace AdvancedAlchemy.Content.UI
                     PendingDisposal.Add(texture);
             }
 
+            foreach (Texture2D texture in DropTextures.Values)
+            {
+                if (texture != null)
+                    PendingDisposal.Add(texture);
+            }
+
             WorkingTextures.Clear();
+            DropTextures.Clear();
         }
 
         private static void DisposePendingTextures()

@@ -28,7 +28,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<BlinkrootExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(254, 193, 2),
+                    new Color(71, 83, 62)
                 ),
 
                 new ExtractorRecipe(
@@ -58,7 +60,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<DeathweedExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(181,70,144),
+                    new Color(0, 185, 0)
                 ),
 
                 new ExtractorRecipe(
@@ -72,7 +76,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<FireblossomExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(254, 85, 2),
+                    new Color(45, 125, 20)
                 ),
 
                 new ExtractorRecipe(
@@ -86,7 +92,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<MoonglowExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(79, 163, 241),
+                    new Color(40, 101, 13)
                 ),
 
                 new ExtractorRecipe(
@@ -100,7 +108,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<ShiverthornExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(128, 180, 226),
+                    new Color(0, 185, 0)
                 ),
 
                 new ExtractorRecipe(
@@ -114,7 +124,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<WaterleafExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(78, 224, 197),
+                    new Color(66, 109, 8)
                 )
             };
         }

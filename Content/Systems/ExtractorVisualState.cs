@@ -19,7 +19,6 @@ namespace AdvancedAlchemy.Content.Systems
         private const float BubbleMinOpacity = 0.25f;
         private const float BubbleMaxOpacity = 0.8f;
 
-        private const float BubbleHeightDistribution = 2.5f;
         private const float BubbleTopMargin = 4f;
         private const float BubbleBottomMargin = 4f;
         private const float BubbleHalfSize = 4f;
@@ -27,15 +26,29 @@ namespace AdvancedAlchemy.Content.Systems
         private const int ReservoirWidth = 104;
         private const int ReservoirHeight = 204;
 
+        private const float DropSpawnX = 288f;
+        private const float DropSpawnY = 356f;
+        private const float DropEndY = 420f;
+        private const float DropSpeed = 100f;
+        private const float DropIntervalVariation = 0.05f;
+        private const float DropMinInterval = 0.5f;
+        private const float Drop2MinInterval = 1f;
+        private const int DropHeight = 8;
+
         private readonly List<ExtractorBubble> bubbles = new();
+        private readonly List<ExtractorDrop> drops = new();
 
         private float bubbleSpawnTimer;
+        private float dropSpawnTimer;
+        private float drop2SpawnTimer;
 
         public float LiquidLevel { get; private set; }
 
         public int VisualRecipeIndex { get; private set; } = -1;
 
         public IReadOnlyList<ExtractorBubble> Bubbles => bubbles;
+
+        public IReadOnlyList<ExtractorDrop> Drops => drops;
 
         public Color PrimaryColor
         {
@@ -99,6 +112,12 @@ namespace AdvancedAlchemy.Content.Systems
             }
 
             UpdateBubbles(
+                deltaSeconds,
+                isWorking,
+                fuelSpeedMultiplier
+            );
+
+            UpdateDrops(
                 deltaSeconds,
                 isWorking,
                 fuelSpeedMultiplier
@@ -208,6 +227,82 @@ namespace AdvancedAlchemy.Content.Systems
                     new Vector2(x, y),
                     speed,
                     opacity
+                )
+            );
+        }
+
+        private void UpdateDrops(
+            float deltaSeconds,
+            bool isWorking,
+            float fuelSpeedMultiplier)
+        {
+            for (int i = drops.Count - 1; i >= 0; i--)
+            {
+                ExtractorDrop drop = drops[i];
+
+                drop.Update(deltaSeconds);
+
+                if (drop.Position.Y >= DropEndY)
+                    drops.RemoveAt(i);
+            }
+
+            if (!isWorking)
+            {
+                dropSpawnTimer = 0f;
+                drop2SpawnTimer = 0f;
+                return;
+            }
+
+            fuelSpeedMultiplier = MathHelper.Max(
+                1f,
+                fuelSpeedMultiplier
+            );
+
+            dropSpawnTimer -= deltaSeconds;
+            drop2SpawnTimer -= deltaSeconds;
+
+            if (dropSpawnTimer <= 0f)
+            {
+                SpawnDrop(false);
+
+                float interval = Main.rand.NextFloat(
+                    DropMinInterval - DropIntervalVariation,
+                    DropMinInterval + DropIntervalVariation
+                );
+
+                dropSpawnTimer = interval / fuelSpeedMultiplier;
+            }
+
+            if (drop2SpawnTimer <= 0f)
+            {
+                SpawnDrop(true);
+
+                float interval = Main.rand.NextFloat(
+                    Drop2MinInterval - DropIntervalVariation,
+                    Drop2MinInterval + DropIntervalVariation
+                );
+
+                drop2SpawnTimer = interval / fuelSpeedMultiplier;
+            }
+        }
+
+        private void SpawnDrop(bool isSecondary)
+        {
+            Color color = isSecondary
+                ? SecondaryColor
+                : PrimaryColor;
+
+            float horizontalOffset = Main.rand.NextFloat(-1.5f, 1.5f);
+
+            drops.Add(
+                new ExtractorDrop(
+                    new Vector2(
+                        DropSpawnX + horizontalOffset,
+                        DropSpawnY
+                    ),
+                    DropSpeed,
+                    color,
+                    isSecondary
                 )
             );
         }

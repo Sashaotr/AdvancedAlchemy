@@ -34,52 +34,53 @@ namespace AdvancedAlchemy.Content.UI
             if (Entity == null)
                 return;
 
+            Vector2 panelPosition = GetDimensions().Position();
+
             float level = MathHelper.Clamp(
                 Entity.VisualState.LiquidLevel,
                 0f,
                 1f
             );
 
-            if (level <= 0f)
-                return;
+            if (level > 0f)
+            {
+                int visibleHeight = (int)(ReservoirHeight * level);
 
-            int visibleHeight = (int)(ReservoirHeight * level);
+                if (visibleHeight > 0)
+                {
+                    int sourceTop = ReservoirHeight - visibleHeight;
 
-            if (visibleHeight <= 0)
-                return;
+                    Rectangle source = new Rectangle(
+                        0,
+                        sourceTop,
+                        ReservoirWidth,
+                        visibleHeight
+                    );
 
-            int sourceTop = ReservoirHeight - visibleHeight;
+                    Rectangle destination = new Rectangle(
+                        (int)panelPosition.X + ReservoirLeft,
+                        (int)panelPosition.Y + ReservoirTop + sourceTop,
+                        ReservoirWidth,
+                        visibleHeight
+                    );
 
-            Rectangle source = new Rectangle(
-                0,
-                sourceTop,
-                ReservoirWidth,
-                visibleHeight
-            );
+                    Texture2D workingTexture =
+                        ExtractorVisualTextureCache.GetWorkingTexture(
+                            Entity.VisualState.PrimaryColor,
+                            Entity.VisualState.SecondaryColor
+                        );
 
-            Vector2 panelPosition = GetDimensions().Position();
-
-            Rectangle destination = new Rectangle(
-                (int)panelPosition.X + ReservoirLeft,
-                (int)panelPosition.Y + ReservoirTop + sourceTop,
-                ReservoirWidth,
-                visibleHeight
-            );
-
-            Texture2D workingTexture =
-                ExtractorVisualTextureCache.GetWorkingTexture(
-                    Entity.VisualState.PrimaryColor,
-                    Entity.VisualState.SecondaryColor
-                );
-
-            spriteBatch.Draw(
-                workingTexture,
-                destination,
-                source,
-                Color.White
-            );
+                    spriteBatch.Draw(
+                        workingTexture,
+                        destination,
+                        source,
+                        Color.White
+                    );
+                }
+            }
 
             DrawBubbles(spriteBatch, panelPosition);
+            DrawDrops(spriteBatch, panelPosition);
         }
 
         private void DrawBubbles(
@@ -105,9 +106,7 @@ namespace AdvancedAlchemy.Content.UI
                 int sourceTop = 0;
 
                 if (bubbleTop < 0f)
-                {
                     sourceTop = (int)System.Math.Ceiling(-bubbleTop);
-                }
 
                 sourceTop = System.Math.Clamp(
                     sourceTop,
@@ -147,6 +146,76 @@ namespace AdvancedAlchemy.Content.UI
                     destination,
                     source,
                     Color.White * bubble.Alpha
+                );
+            }
+        }
+
+        private void DrawDrops(
+            SpriteBatch spriteBatch,
+            Vector2 panelPosition)
+        {
+            foreach (ExtractorDrop drop in Entity.VisualState.Drops)
+            {
+                Texture2D dropTexture =
+                    ExtractorVisualTextureCache.GetDropTexture(
+                        drop.BaseColor,
+                        drop.IsSecondary
+                    );
+
+                int formedHeight = (int)System.Math.Ceiling(
+                    dropTexture.Height * drop.FormationProgress
+                );
+
+                formedHeight = System.Math.Clamp(
+                    formedHeight,
+                    0,
+                    dropTexture.Height
+                );
+
+                if (formedHeight <= 0)
+                    continue;
+
+                int sourceTop = dropTexture.Height - formedHeight;
+
+                float distanceToEnd = 420f - drop.Position.Y;
+
+                int sourceBottom = System.Math.Clamp(
+                    (int)System.Math.Floor(distanceToEnd),
+                    0,
+                    dropTexture.Height
+                );
+
+                int visibleHeight = sourceBottom - sourceTop;
+
+                if (visibleHeight <= 0)
+                    continue;
+
+                Rectangle source = new Rectangle(
+                    0,
+                    sourceTop,
+                    dropTexture.Width,
+                    visibleHeight
+                );
+
+                Vector2 position = new Vector2(
+                    panelPosition.X + 288f -
+                    dropTexture.Width / 2f,
+
+                    panelPosition.Y + 356f + sourceTop
+                );
+
+                Rectangle destination = new Rectangle(
+                    (int)position.X,
+                    (int)position.Y,
+                    dropTexture.Width,
+                    visibleHeight
+                );
+
+                spriteBatch.Draw(
+                    dropTexture,
+                    destination,
+                    source,
+                    Color.White
                 );
             }
         }
