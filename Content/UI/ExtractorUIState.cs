@@ -35,7 +35,7 @@ namespace AdvancedAlchemy.Content.UI
         public override void OnInitialize()
         {
             Asset<Texture2D> panelTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Assets/UI/ExtractorPanel",
+                "AdvancedAlchemy/Assets/UI/Extractor/ExtractorPanel",
                 AssetRequestMode.ImmediateLoad
             );
 
