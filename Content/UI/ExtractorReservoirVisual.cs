@@ -198,10 +198,10 @@ namespace AdvancedAlchemy.Content.UI
                 );
 
                 Vector2 position = new Vector2(
-                    panelPosition.X + 288f -
+                    panelPosition.X + drop.Position.X -
                     dropTexture.Width / 2f,
 
-                    panelPosition.Y + 356f + sourceTop
+                    panelPosition.Y + drop.Position.Y + sourceTop
                 );
 
                 Rectangle destination = new Rectangle(

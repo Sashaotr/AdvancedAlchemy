@@ -62,7 +62,7 @@ namespace AdvancedAlchemy.Content.Systems
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
                     },
                     new Color(181,70,144),
-                    new Color(0, 185, 0)
+                    new Color(35, 95, 15)
                 ),
 
                 new ExtractorRecipe(
@@ -78,7 +78,7 @@ namespace AdvancedAlchemy.Content.Systems
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
                     },
                     new Color(254, 85, 2),
-                    new Color(45, 125, 20)
+                    new Color(35, 95, 15)
                 ),
 
                 new ExtractorRecipe(

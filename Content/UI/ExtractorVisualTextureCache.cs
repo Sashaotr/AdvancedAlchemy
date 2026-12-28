@@ -158,10 +158,12 @@ namespace AdvancedAlchemy.Content.UI
 
                 Color result = isGreen ? darkColor : baseColor;
 
+                float alpha = pixel.A / 255f;
+
                 resultPixels[i] = new Color(
-                    result.R,
-                    result.G,
-                    result.B,
+                    (byte)(result.R * alpha),
+                    (byte)(result.G * alpha),
+                    (byte)(result.B * alpha),
                     pixel.A
                 );
             }

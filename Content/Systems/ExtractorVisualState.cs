@@ -26,14 +26,17 @@ namespace AdvancedAlchemy.Content.Systems
         private const int ReservoirWidth = 104;
         private const int ReservoirHeight = 204;
 
-        private const float DropSpawnX = 288f;
-        private const float DropSpawnY = 356f;
+        private const float PrimaryDropSpawnX = 435f;
+        private const float PrimaryDropSpawnY = 250f;
+
+        private const float SecondaryDropSpawnX = 270f;
+        private const float SecondaryDropSpawnY = 374f;
+
         private const float DropEndY = 420f;
         private const float DropSpeed = 100f;
         private const float DropIntervalVariation = 0.05f;
         private const float DropMinInterval = 0.5f;
         private const float Drop2MinInterval = 1f;
-        private const int DropHeight = 8;
 
         private readonly List<ExtractorBubble> bubbles = new();
         private readonly List<ExtractorDrop> drops = new();
@@ -292,13 +295,21 @@ namespace AdvancedAlchemy.Content.Systems
                 ? SecondaryColor
                 : PrimaryColor;
 
+            float spawnX = isSecondary
+                ? SecondaryDropSpawnX
+                : PrimaryDropSpawnX;
+
+            float spawnY = isSecondary
+                ? SecondaryDropSpawnY
+                : PrimaryDropSpawnY;
+
             float horizontalOffset = Main.rand.NextFloat(-1.5f, 1.5f);
 
             drops.Add(
                 new ExtractorDrop(
                     new Vector2(
-                        DropSpawnX + horizontalOffset,
-                        DropSpawnY
+                        spawnX + horizontalOffset,
+                        spawnY
                     ),
                     DropSpeed,
                     color,
