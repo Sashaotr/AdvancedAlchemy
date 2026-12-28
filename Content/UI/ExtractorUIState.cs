@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
@@ -22,6 +21,8 @@ namespace AdvancedAlchemy.Content.UI
         private const float BurnBarHeight = 26f;
 
         private UIElement panel;
+
+        private ExtractorReservoirVisual reservoirVisual;
 
         private ExtractorItemSlot massSlot;
         private ExtractorItemSlot bottleSlot;
@@ -48,6 +49,11 @@ namespace AdvancedAlchemy.Content.UI
             panel.SetPadding(12f);
 
             Append(panel);
+
+            reservoirVisual = new ExtractorReservoirVisual();
+            reservoirVisual.Left.Set(0f, 0f);
+            reservoirVisual.Top.Set(0f, 0f);
+            panel.Append(reservoirVisual);
 
             massSlot = new ExtractorItemSlot(
                 0,
@@ -127,6 +133,8 @@ namespace AdvancedAlchemy.Content.UI
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
+
+            reservoirVisual.Entity = ActiveEntity;
 
             massSlot.Entity = ActiveEntity;
             bottleSlot.Entity = ActiveEntity;

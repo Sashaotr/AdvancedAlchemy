@@ -12,6 +12,8 @@ namespace AdvancedAlchemy.Content.TileEntities
     {
         public Item[] slots = new Item[5];
 
+        public ExtractorVisualState VisualState { get; } = new ExtractorVisualState();
+
         private float timer;
         private int activeRecipeIndex = -1;
         private bool completedThisTick;
@@ -22,6 +24,27 @@ namespace AdvancedAlchemy.Content.TileEntities
         private float fuelSpeedMultiplier;
 
         public bool IsBurning => fuelBurnTimeRemaining > 0;
+
+        public int ActiveRecipeIndex => activeRecipeIndex;
+
+        public bool IsWorking
+        {
+            get
+            {
+                if (!IsBurning || activeRecipeIndex < 0)
+                    return false;
+
+                if (!TryFindMatchingRecipe(
+                    out int matchingIndex,
+                    out ExtractorRecipe matchingRecipe))
+                {
+                    return false;
+                }
+
+                return matchingIndex == activeRecipeIndex &&
+                       matchingRecipe.CanAcceptProducts(slots);
+            }
+        }
 
         public float BurnProgress
         {
@@ -148,12 +171,14 @@ namespace AdvancedAlchemy.Content.TileEntities
                 out ExtractorRecipe matchingRecipe))
             {
                 ResetProgress();
+                UpdateVisualState();
                 return;
             }
 
             if (!matchingRecipe.CanAcceptProducts(slots))
             {
                 ResetProgress();
+                UpdateVisualState();
                 return;
             }
 
@@ -165,22 +190,37 @@ namespace AdvancedAlchemy.Content.TileEntities
             if (!IsBurning)
             {
                 TryIgniteFuel();
+                UpdateVisualState();
                 return;
             }
 
             timer += fuelSpeedMultiplier;
 
-            if (timer < matchingRecipe.Time)
+            if (timer >= matchingRecipe.Time)
+            {
+                matchingRecipe.ConsumeIngredients(slots);
+                matchingRecipe.CreateProducts(slots);
+
+                timer = 0f;
+                activeRecipeIndex = matchingIndex;
+
+                completedThisTick = true;
+                completedRecipeTime = matchingRecipe.Time;
+            }
+
+            UpdateVisualState();
+        }
+
+        private void UpdateVisualState()
+        {
+            if (Main.dedServ)
                 return;
 
-            matchingRecipe.ConsumeIngredients(slots);
-            matchingRecipe.CreateProducts(slots);
-
-            timer = 0f;
-            activeRecipeIndex = matchingIndex;
-
-            completedThisTick = true;
-            completedRecipeTime = matchingRecipe.Time;
+            VisualState.Update(
+                1f / 60f,
+                IsWorking,
+                activeRecipeIndex
+            );
         }
 
         private void UpdateFuelBurning()
@@ -337,7 +377,7 @@ namespace AdvancedAlchemy.Content.TileEntities
             Tile tile = Main.tile[x, y];
 
             return tile.HasTile &&
-                   tile.TileType == ModContent.TileType<Tiles.ExtractorTile>();
+                   tile.TileType == ModContent.TileType<Tiles.Extarctor.ExtractorTile>();
         }
     }
 }

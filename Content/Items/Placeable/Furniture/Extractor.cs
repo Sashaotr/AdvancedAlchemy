@@ -8,7 +8,7 @@ namespace AdvancedAlchemy.Content.Items.Placeable.Furniture
     {
         public override void SetDefaults()
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.ExtractorTile>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Extarctor.ExtractorTile>());
             Item.width = 34;
             Item.height = 32;
             Item.value = 2000;

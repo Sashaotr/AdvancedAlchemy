@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria;
 
 namespace AdvancedAlchemy.Content.Systems
@@ -55,11 +56,15 @@ namespace AdvancedAlchemy.Content.Systems
         public int Time { get; }
         public IReadOnlyList<ExtractorIngredient> Ingredients { get; }
         public IReadOnlyList<ExtractorProduct> Products { get; }
+        public Color PrimaryColor { get; }
+        public Color SecondaryColor { get; }
 
         public ExtractorRecipe(
             int time,
             IReadOnlyList<ExtractorIngredient> ingredients,
-            IReadOnlyList<ExtractorProduct> products)
+            IReadOnlyList<ExtractorProduct> products,
+            Color? primaryColor = null,
+            Color? secondaryColor = null)
         {
             if (time <= 0)
                 throw new ArgumentOutOfRangeException(nameof(time));
@@ -71,6 +76,7 @@ namespace AdvancedAlchemy.Content.Systems
                 throw new ArgumentException("Recipe must have at least one product.", nameof(products));
 
             var usedInputSlots = new HashSet<int>();
+
             foreach (ExtractorIngredient ingredient in ingredients)
             {
                 if (!usedInputSlots.Add(ingredient.Slot))
@@ -78,6 +84,7 @@ namespace AdvancedAlchemy.Content.Systems
             }
 
             var usedOutputSlots = new HashSet<int>();
+
             foreach (ExtractorProduct product in products)
             {
                 if (!usedOutputSlots.Add(product.Slot))
@@ -87,6 +94,8 @@ namespace AdvancedAlchemy.Content.Systems
             Time = time;
             Ingredients = ingredients;
             Products = products;
+            PrimaryColor = primaryColor ?? new Color(255, 255, 0);
+            SecondaryColor = secondaryColor ?? new Color(0, 255, 0);
         }
 
         public bool MatchesInputs(Item[] slots)

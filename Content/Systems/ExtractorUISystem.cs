@@ -26,6 +26,8 @@ namespace AdvancedAlchemy.Content.Systems
 
         public override void Unload()
         {
+            ExtractorVisualTextureCache.Unload();
+
             Interface = null;
             UIState = null;
         }
@@ -34,7 +36,6 @@ namespace AdvancedAlchemy.Content.Systems
         {
             _lastUpdateUiGameTime = gameTime;
 
-            // Если инвентарь закрыт — закрываем UI
             if (Interface?.CurrentState != null && !Main.playerInventory)
             {
                 Interface.SetState(null);
@@ -42,33 +43,45 @@ namespace AdvancedAlchemy.Content.Systems
             }
 
             if (Interface?.CurrentState != null)
-            {
                 Interface.Update(gameTime);
-            }
         }
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
         {
-            int inventoryLayer = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Inventory"));
+            int inventoryLayer = layers.FindIndex(
+                layer => layer.Name.Equals("Vanilla: Inventory")
+            );
+
             if (inventoryLayer != -1)
             {
-                layers.Insert(inventoryLayer, new LegacyGameInterfaceLayer(
-                    "AdvancedAlchemy: Extractor UI",
-                    delegate
-                    {
-                        if (_lastUpdateUiGameTime != null && Interface?.CurrentState != null)
+                layers.Insert(
+                    inventoryLayer,
+                    new LegacyGameInterfaceLayer(
+                        "AdvancedAlchemy: Extractor UI",
+                        delegate
                         {
-                            Interface.Draw(Main.spriteBatch, _lastUpdateUiGameTime);
-                        }
-                        return true;
-                    },
-                    InterfaceScaleType.UI));
+                            if (_lastUpdateUiGameTime != null &&
+                                Interface?.CurrentState != null)
+                            {
+                                Interface.Draw(
+                                    Main.spriteBatch,
+                                    _lastUpdateUiGameTime
+                                );
+                            }
+
+                            return true;
+                        },
+                        InterfaceScaleType.UI
+                    )
+                );
             }
         }
 
         public static void Open(ExtractorTileEntity entity)
         {
-            if (Main.dedServ) return;
+            if (Main.dedServ)
+                return;
+
             UIState.ActiveEntity = entity;
             Interface.SetState(UIState);
             Main.playerInventory = true;
@@ -76,7 +89,9 @@ namespace AdvancedAlchemy.Content.Systems
 
         public static void Close()
         {
-            if (Main.dedServ) return;
+            if (Main.dedServ)
+                return;
+
             UIState.ActiveEntity = null;
             Interface.SetState(null);
         }
