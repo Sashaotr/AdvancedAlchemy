@@ -19,19 +19,6 @@ namespace AdvancedAlchemy.Content.UI
         private const string GlassOverlayPath =
             "AdvancedAlchemy/Assets/UI/Extractor/ExtractorGlassOverlay";
 
-        public static Texture2D GlassOverlay
-        {
-            get
-            {
-                DisposePendingTextures();
-
-                return ModContent.Request<Texture2D>(
-                    GlassOverlayPath,
-                    AssetRequestMode.ImmediateLoad
-                ).Value;
-            }
-        }
-
         public static Texture2D GetWorkingTexture(Color primary, Color secondary)
         {
             DisposePendingTextures();
@@ -41,40 +28,78 @@ namespace AdvancedAlchemy.Content.UI
             if (WorkingTextures.TryGetValue(key, out Texture2D cached))
                 return cached;
 
-            Texture2D source = ModContent.Request<Texture2D>(
+            Texture2D workingSource = ModContent.Request<Texture2D>(
                 WorkingOverlayPath,
                 AssetRequestMode.ImmediateLoad
             ).Value;
 
-            Color[] sourcePixels = new Color[source.Width * source.Height];
-            Color[] resultPixels = new Color[sourcePixels.Length];
+            Texture2D glassSource = ModContent.Request<Texture2D>(
+                GlassOverlayPath,
+                AssetRequestMode.ImmediateLoad
+            ).Value;
 
-            source.GetData(sourcePixels);
+            Color[] workingPixels = new Color[
+                workingSource.Width * workingSource.Height
+            ];
 
-            for (int i = 0; i < sourcePixels.Length; i++)
+            Color[] glassPixels = new Color[
+                glassSource.Width * glassSource.Height
+            ];
+
+            if (workingSource.Width != glassSource.Width ||
+                workingSource.Height != glassSource.Height)
             {
-                Color pixel = sourcePixels[i];
+                throw new System.InvalidOperationException(
+                    "ExtractorWorkingOverlay and ExtractorGlassOverlay must have identical dimensions."
+                );
+            }
 
-                float luminance = (
-                    pixel.R * 0.2126f +
-                    pixel.G * 0.7152f +
-                    pixel.B * 0.0722f
+            workingSource.GetData(workingPixels);
+            glassSource.GetData(glassPixels);
+
+            Color[] resultPixels = new Color[workingPixels.Length];
+
+            for (int i = 0; i < workingPixels.Length; i++)
+            {
+                Color workingPixel = workingPixels[i];
+                Color glassPixel = glassPixels[i];
+
+                float transition = (
+                    workingPixel.R * 0.2126f +
+                    workingPixel.G * 0.7152f +
+                    workingPixel.B * 0.0722f
                 ) / 255f;
 
-                Color result = Color.Lerp(
+                Color liquidColor = Color.Lerp(
                     secondary,
                     primary,
-                    MathHelper.Clamp(luminance, 0f, 1f)
+                    MathHelper.Clamp(transition, 0f, 1f)
                 );
 
-                result.A = pixel.A;
-                resultPixels[i] = result;
+                float glassBrightness = (
+                    glassPixel.R * 0.2126f +
+                    glassPixel.G * 0.7152f +
+                    glassPixel.B * 0.0722f
+                ) / 255f;
+
+                glassBrightness = MathHelper.Clamp(
+                    glassBrightness,
+                    0f,
+                    1f
+                );
+
+                resultPixels[i] = new Color(
+                    (byte)(liquidColor.R * glassBrightness),
+                    (byte)(liquidColor.G * glassBrightness),
+                    (byte)(liquidColor.B * glassBrightness),
+                    workingPixel.A
+                );
             }
 
             Texture2D texture = new Texture2D(
                 Main.graphics.GraphicsDevice,
-                source.Width,
-                source.Height
+                workingSource.Width,
+                workingSource.Height
             );
 
             texture.SetData(resultPixels);

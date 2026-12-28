@@ -1,3 +1,4 @@
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.UI;
@@ -64,18 +65,8 @@ namespace AdvancedAlchemy.Content.UI
                     Entity.VisualState.SecondaryColor
                 );
 
-            Texture2D glassTexture =
-                ExtractorVisualTextureCache.GlassOverlay;
-
             spriteBatch.Draw(
                 workingTexture,
-                destination,
-                source,
-                Color.White
-            );
-
-            spriteBatch.Draw(
-                glassTexture,
                 destination,
                 source,
                 Color.White

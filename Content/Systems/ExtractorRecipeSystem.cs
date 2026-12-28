@@ -1,4 +1,6 @@
+
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 using AdvancedAlchemy.Content.Items.Materials;
@@ -40,7 +42,9 @@ namespace AdvancedAlchemy.Content.Systems
                     {
                         new ExtractorProduct(2, ModContent.ItemType<DaybloomExtract>(), 1),
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
-                    }
+                    },
+                    new Color(255, 255, 0),
+                    new Color(0, 185, 0)
                 ),
 
                 new ExtractorRecipe(
