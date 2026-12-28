@@ -152,6 +152,12 @@ namespace AdvancedAlchemy.Content.UI
             {
                 Color pixel = sourcePixels[i];
 
+                if (pixel.A == 0)
+                {
+                    resultPixels[i] = Color.Transparent;
+                    continue;
+                }
+
                 bool isGreen =
                     pixel.G > pixel.R * 1.15f &&
                     pixel.G > pixel.B * 1.15f;

@@ -1,7 +1,6 @@
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -17,6 +16,8 @@ namespace AdvancedAlchemy.Content.UI
 
         private const int ReservoirLeft = 68;
         private const int ReservoirTop = 112;
+
+        private const float DropEndY = 420f;
 
         private const string BubbleTexturePath =
             "AdvancedAlchemy/Assets/UI/Extractor/bubble";
@@ -89,7 +90,7 @@ namespace AdvancedAlchemy.Content.UI
         {
             Texture2D bubbleTexture = ModContent.Request<Texture2D>(
                 BubbleTexturePath,
-                AssetRequestMode.ImmediateLoad
+                ReLogic.Content.AssetRequestMode.ImmediateLoad
             ).Value;
 
             foreach (ExtractorBubble bubble in Entity.VisualState.Bubbles)
@@ -177,10 +178,10 @@ namespace AdvancedAlchemy.Content.UI
 
                 int sourceTop = dropTexture.Height - formedHeight;
 
-                float distanceToEnd = 420f - drop.Position.Y;
-
                 int sourceBottom = System.Math.Clamp(
-                    (int)System.Math.Floor(distanceToEnd),
+                    (int)System.Math.Floor(
+                        DropEndY - drop.Position.Y
+                    ),
                     0,
                     dropTexture.Height
                 );
@@ -198,10 +199,13 @@ namespace AdvancedAlchemy.Content.UI
                 );
 
                 Vector2 position = new Vector2(
-                    panelPosition.X + drop.Position.X -
+                    panelPosition.X +
+                    drop.Position.X -
                     dropTexture.Width / 2f,
 
-                    panelPosition.Y + drop.Position.Y + sourceTop
+                    panelPosition.Y +
+                    drop.Position.Y +
+                    sourceTop
                 );
 
                 Rectangle destination = new Rectangle(

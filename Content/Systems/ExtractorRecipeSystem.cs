@@ -30,7 +30,7 @@ namespace AdvancedAlchemy.Content.Systems
                         new ExtractorProduct(3, ModContent.ItemType<GreenPulp>(), 1)
                     },
                     new Color(254, 193, 2),
-                    new Color(71, 83, 62)
+                    new Color(61, 133, 52)
                 ),
 
                 new ExtractorRecipe(

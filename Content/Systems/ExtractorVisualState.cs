@@ -26,13 +26,13 @@ namespace AdvancedAlchemy.Content.Systems
         private const int ReservoirWidth = 104;
         private const int ReservoirHeight = 204;
 
-        private const float PrimaryDropSpawnX = 435f;
-        private const float PrimaryDropSpawnY = 250f;
+        private const float PrimaryDropSpawnX = 424f;
+        private const float PrimaryDropSpawnY = 234f;
 
-        private const float SecondaryDropSpawnX = 270f;
-        private const float SecondaryDropSpawnY = 374f;
+        private const float SecondaryDropSpawnX = 294f;
+        private const float SecondaryDropSpawnY = 326f;
 
-        private const float DropEndY = 420f;
+        private const float DropEndY = 300f;
         private const float DropSpeed = 100f;
         private const float DropIntervalVariation = 0.05f;
         private const float DropMinInterval = 0.5f;
@@ -303,14 +303,9 @@ namespace AdvancedAlchemy.Content.Systems
                 ? SecondaryDropSpawnY
                 : PrimaryDropSpawnY;
 
-            float horizontalOffset = Main.rand.NextFloat(-1.5f, 1.5f);
-
             drops.Add(
                 new ExtractorDrop(
-                    new Vector2(
-                        spawnX + horizontalOffset,
-                        spawnY
-                    ),
+                    new Vector2(spawnX, spawnY),
                     DropSpeed,
                     color,
                     isSecondary
