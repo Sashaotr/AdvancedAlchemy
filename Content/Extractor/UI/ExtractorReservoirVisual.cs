@@ -4,8 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
-using AdvancedAlchemy.Content.TileEntities;
-using AdvancedAlchemy.Content.Systems;
+using AdvancedAlchemy.Content.Extractor;
+using AdvancedAlchemy.Content.Extractor.Visuals;
 
 namespace AdvancedAlchemy.Content.Extractor.UI
 {
@@ -21,7 +21,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
         private const float SecondaryDropEndY = 420f;
 
         private const string BubbleTexturePath =
-            "AdvancedAlchemy/Assets/UI/Extractor/bubble";
+            "AdvancedAlchemy/Assets/Extractor/UI/bubble";
 
         public ExtractorTileEntity Entity;
 

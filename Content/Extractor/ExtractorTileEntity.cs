@@ -4,7 +4,8 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using AdvancedAlchemy.Content.Systems;
+using AdvancedAlchemy.Content.Extractor.Recipes;
+using AdvancedAlchemy.Content.Extractor.Visuals;
 
 namespace AdvancedAlchemy.Content.Extractor
 {
@@ -381,7 +382,7 @@ namespace AdvancedAlchemy.Content.Extractor
             Tile tile = Main.tile[x, y];
 
             return tile.HasTile &&
-                   tile.TileType == ModContent.TileType<Tiles.Extractor.ExtractorTile>();
+                   tile.TileType == ModContent.TileType<ExtractorTile>();
         }
     }
 }

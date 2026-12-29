@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
+using AdvancedAlchemy.Content.Extractor.Recipes;
 
 namespace AdvancedAlchemy.Content.Extractor.UI
 {
@@ -15,16 +16,16 @@ namespace AdvancedAlchemy.Content.Extractor.UI
         private static readonly List<Texture2D> PendingDisposal = new();
 
         private const string WorkingOverlayPath =
-            "AdvancedAlchemy/Assets/UI/Extractor/ExtractorWorkingOverlay";
+            "AdvancedAlchemy/Assets/Extractor/UI/ExtractorWorkingOverlay";
 
         private const string GlassOverlayPath =
-            "AdvancedAlchemy/Assets/UI/Extractor/ExtractorGlassOverlay";
+            "AdvancedAlchemy/Assets/Extractor/UI/ExtractorGlassOverlay";
 
         private const string DropPath =
-            "AdvancedAlchemy/Assets/UI/Extractor/drop";
+            "AdvancedAlchemy/Assets/Extractor/UI/drop";
 
         private const string Drop2Path =
-            "AdvancedAlchemy/Assets/UI/Extractor/drop2";
+            "AdvancedAlchemy/Assets/Extractor/UI/drop2";
 
         public static Texture2D GetWorkingTexture(Color primary, Color secondary)
         {

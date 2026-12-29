@@ -9,8 +9,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using AdvancedAlchemy.Content.TileEntities;
-using AdvancedAlchemy.Content.Systems;
+using AdvancedAlchemy.Content.Extractor.UI;
 
 namespace AdvancedAlchemy.Content.Extractor
 {
@@ -46,22 +45,22 @@ namespace AdvancedAlchemy.Content.Extractor
             TileObjectData.addTile(Type);
 
             defaultTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Content/Tiles/Extractor/ExtractorTile",
+                "AdvancedAlchemy/Assets/Extractor/Tiles/ExtractorTile",
                 AssetRequestMode.ImmediateLoad
             );
 
             workingTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Content/Tiles/Extractor/ExtractorTileWorking",
+                "AdvancedAlchemy/Assets/Extractor/Tiles/ExtractorTileWorking",
                 AssetRequestMode.ImmediateLoad
             );
 
             bottleTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Content/Tiles/Extractor/ExtractorTileBottle",
+                "AdvancedAlchemy/Assets/Extractor/Tiles/ExtractorTileBottle",
                 AssetRequestMode.ImmediateLoad
             );
 
             outputTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Content/Tiles/Extractor/ExtractorTileOutput",
+                "AdvancedAlchemy/Assets/Extractor/Tiles/ExtractorTileOutput",
                 AssetRequestMode.ImmediateLoad
             );
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
+using AdvancedAlchemy.Content.Extractor.Recipes;
 
 namespace AdvancedAlchemy.Content.Extractor.Visuals
 {

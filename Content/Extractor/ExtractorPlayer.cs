@@ -3,8 +3,8 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using AdvancedAlchemy.Content.Systems;
-using AdvancedAlchemy.Content.TileEntities;
+using AdvancedAlchemy.Content.Extractor.Recipes;
+using AdvancedAlchemy.Content.Extractor.UI;
 
 namespace AdvancedAlchemy.Content.Extractor
 {

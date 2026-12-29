@@ -4,8 +4,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
-using AdvancedAlchemy.Content.TileEntities;
-using AdvancedAlchemy.Content.Systems;
+using AdvancedAlchemy.Content.Extractor;
 
 namespace AdvancedAlchemy.Content.Extractor.UI
 {

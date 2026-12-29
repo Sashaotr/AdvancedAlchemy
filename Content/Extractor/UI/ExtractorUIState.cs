@@ -4,7 +4,8 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
-using AdvancedAlchemy.Content.TileEntities;
+using AdvancedAlchemy.Content.Extractor;
+using AdvancedAlchemy.Content.UI;
 
 namespace AdvancedAlchemy.Content.Extractor.UI
 {
@@ -36,7 +37,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
         public override void OnInitialize()
         {
             Asset<Texture2D> panelTexture = ModContent.Request<Texture2D>(
-                "AdvancedAlchemy/Assets/UI/Extractor/ExtractorPanel",
+                "AdvancedAlchemy/Assets/Extractor/UI/ExtractorPanel",
                 AssetRequestMode.ImmediateLoad
             );
 
@@ -57,7 +58,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
 
             massSlot = new ExtractorItemSlot(
                 0,
-                "AdvancedAlchemy/Assets/UI/Slots/MassInputSlot",
+                "AdvancedAlchemy/Assets/Extractor/Slots/MassInputSlot",
                 false
             );
 
@@ -67,7 +68,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
 
             bottleSlot = new ExtractorItemSlot(
                 1,
-                "AdvancedAlchemy/Assets/UI/Slots/BottleInputSlot",
+                "AdvancedAlchemy/Assets/Extractor/Slots/BottleInputSlot",
                 false
             );
 
@@ -76,8 +77,8 @@ namespace AdvancedAlchemy.Content.Extractor.UI
             panel.Append(bottleSlot);
 
             progressBar = new TextureProgressBar(
-                "AdvancedAlchemy/Assets/UI/Progress/ExtractorArrowBackground",
-                "AdvancedAlchemy/Assets/UI/Progress/ExtractorArrowFill"
+                "AdvancedAlchemy/Assets/Extractor/Progress/ExtractorArrowBackground",
+                "AdvancedAlchemy/Assets/Extractor/Progress/ExtractorArrowFill"
             );
 
             progressBar.Width.Set(176f, 0f);
@@ -87,8 +88,8 @@ namespace AdvancedAlchemy.Content.Extractor.UI
             panel.Append(progressBar);
 
             burnBar = new TextureProgressBar(
-                "AdvancedAlchemy/Assets/UI/Progress/ExtractorBurnBackground",
-                "AdvancedAlchemy/Assets/UI/Progress/ExtractorBurnFill",
+                "AdvancedAlchemy/Assets/Extractor/Progress/ExtractorBurnBackground",
+                "AdvancedAlchemy/Assets/Extractor/Progress/ExtractorBurnFill",
                 true
             );
 
@@ -100,7 +101,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
 
             extractSlot = new ExtractorItemSlot(
                 2,
-                "AdvancedAlchemy/Assets/UI/Slots/ExtractOutputSlot",
+                "AdvancedAlchemy/Assets/Extractor/Slots/ExtractOutputSlot",
                 true
             );
 
@@ -110,7 +111,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
 
             pulpSlot = new ExtractorItemSlot(
                 3,
-                "AdvancedAlchemy/Assets/UI/Slots/GreenPulpOutputSlot",
+                "AdvancedAlchemy/Assets/Extractor/Slots/GreenPulpOutputSlot",
                 true
             );
 
@@ -120,7 +121,7 @@ namespace AdvancedAlchemy.Content.Extractor.UI
 
             fuelSlot = new ExtractorItemSlot(
                 4,
-                "AdvancedAlchemy/Assets/UI/Slots/FuelInputSlot",
+                "AdvancedAlchemy/Assets/Extractor/Slots/FuelInputSlot",
                 false,
                 true
             );

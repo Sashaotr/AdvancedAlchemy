@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using AdvancedAlchemy.Content.Extractor;
 
 namespace AdvancedAlchemy.Content.Items.Placeable.Furniture
 {
@@ -8,7 +9,7 @@ namespace AdvancedAlchemy.Content.Items.Placeable.Furniture
     {
         public override void SetDefaults()
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Extractor.ExtractorTile>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<ExtractorTile>());
             Item.width = 34;
             Item.height = 32;
             Item.value = 2000;
