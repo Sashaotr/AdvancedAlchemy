@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
@@ -9,7 +8,7 @@ using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
-using AdvancedAlchemy.Content.Tiles;
+using AdvancedAlchemy.Content.Tiles.Coals;
 
 namespace AdvancedAlchemy.Content.Systems
 {

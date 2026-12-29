@@ -12,7 +12,7 @@ namespace AdvancedAlchemy.Content.Items.Materials.Coals
             Item.height = 16;
             Item.maxStack = 9999;
             Item.value = 100;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.White;
         }
 
         public override void AddRecipes()

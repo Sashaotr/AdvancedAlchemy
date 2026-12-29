@@ -1,7 +1,9 @@
 
+using AdvancedAlchemy.Content.Extractor.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -9,12 +11,14 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using AdvancedAlchemy.Content.Extractor.UI;
 
 namespace AdvancedAlchemy.Content.Extractor
 {
     public class ExtractorTile : ModTile
     {
+        public override string Texture =>
+            "AdvancedAlchemy/Assets/Extractor/Tiles/ExtractorTile";
+
         private Asset<Texture2D> defaultTexture;
         private Asset<Texture2D> workingTexture;
         private Asset<Texture2D> bottleTexture;
