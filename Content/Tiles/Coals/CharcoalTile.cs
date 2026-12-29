@@ -11,7 +11,7 @@ namespace AdvancedAlchemy.Content.Tiles.Coals
     public class CharcoalTile : ModTile
     {
         public override string Texture =>
-            "AdvancedAlchemy/Content/Items/Materials/Coals/Charcoal";
+            "AdvancedAlchemy/Assets/Coals/CharcoalTile";
 
         public override void SetStaticDefaults()
         {

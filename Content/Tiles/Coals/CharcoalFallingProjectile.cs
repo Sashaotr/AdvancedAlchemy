@@ -9,7 +9,7 @@ namespace AdvancedAlchemy.Content.Tiles.Coals
     public class CharcoalFallingProjectile : ModProjectile
     {
         public override string Texture =>
-            "AdvancedAlchemy/Content/Items/Materials/Coals/Charcoal";
+            "AdvancedAlchemy/Assets/Coals/CharcoalFallingProjectile";
 
         public override void SetStaticDefaults()
         {
