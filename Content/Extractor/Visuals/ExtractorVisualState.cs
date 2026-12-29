@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 
-namespace AdvancedAlchemy.Content.Systems
+namespace AdvancedAlchemy.Content.Extractor.Visuals
 {
     public sealed class ExtractorVisualState
     {

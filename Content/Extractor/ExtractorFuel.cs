@@ -1,7 +1,7 @@
 using Terraria.ModLoader;
 using AdvancedAlchemy.Content.Items.Materials.Coals;
 
-namespace AdvancedAlchemy.Content.Systems
+namespace AdvancedAlchemy.Content.Extractor
 {
     public static class ExtractorFuel
     {

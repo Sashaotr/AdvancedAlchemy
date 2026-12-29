@@ -7,7 +7,7 @@ using AdvancedAlchemy.Content.Items.Materials;
 using AdvancedAlchemy.Content.Items.Materials.Extracts;
 using AdvancedAlchemy.Content.Items.Materials.Masses;
 
-namespace AdvancedAlchemy.Content.Systems
+namespace AdvancedAlchemy.Content.Extractor.Recipes
 {
     public class ExtractorRecipeSystem : ModSystem
     {

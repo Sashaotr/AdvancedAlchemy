@@ -6,7 +6,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace AdvancedAlchemy.Content.UI
+namespace AdvancedAlchemy.Content.Extractor.UI
 {
     public static class ExtractorVisualTextureCache
     {

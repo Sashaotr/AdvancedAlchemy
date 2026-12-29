@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
 
-namespace AdvancedAlchemy.Content.UI
+namespace AdvancedAlchemy.Content.Extractor.UI
 {
     public class ExtractorUIState : UIState
     {

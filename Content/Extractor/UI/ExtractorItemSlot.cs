@@ -7,7 +7,7 @@ using Terraria.UI;
 using AdvancedAlchemy.Content.TileEntities;
 using AdvancedAlchemy.Content.Systems;
 
-namespace AdvancedAlchemy.Content.UI
+namespace AdvancedAlchemy.Content.Extractor.UI
 {
     public class ExtractorItemSlot : UIElement
     {

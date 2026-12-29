@@ -1,7 +1,7 @@
 
 using Microsoft.Xna.Framework;
 
-namespace AdvancedAlchemy.Content.Systems
+namespace AdvancedAlchemy.Content.Extractor.Visuals
 {
     public sealed class ExtractorDrop
     {

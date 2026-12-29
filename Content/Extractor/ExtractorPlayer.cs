@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 using AdvancedAlchemy.Content.Systems;
 using AdvancedAlchemy.Content.TileEntities;
 
-namespace AdvancedAlchemy.Content.Players
+namespace AdvancedAlchemy.Content.Extractor
 {
     public class ExtractorPlayer : ModPlayer
     {
